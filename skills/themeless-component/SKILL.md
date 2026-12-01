@@ -124,7 +124,7 @@ An appearance option (tone, size, emphasis) is a variant axis under `$variant`. 
 
 ### Rendering variant attributes
 
-The theme build's component-variants output (`component-variants.ts`) holds the variants as data. A `vsui` project gets it by default. A theme built with the `visualsonata` CLI gets it only when its config includes `componentVariantsPlugin()` from `visualsonata/plugins`, so add it if the file is missing.
+The theme build's component-variants output (`component-variants.ts`) holds the variants as data. A `vsui` project gets it by default. A theme built with the `visualsonata` CLI gets it only when its config includes `componentVariantsPlugin()` from `visualsonata/plugins`, so add it if the file is missing. It lists only axes a prop selects through a `data-v-*` attribute, never a `$kind: 'state'` axis: the end user's interaction sets states.
 
 - `ComponentVariantEntries`: per component, `[prop, attribute, default?]` for each axis, for example `['$tone', 'tone', 'mono']`.
 - `ComponentVariants`: per component, the TypeScript prop types (`$tone?: 'mono' | 'accent'`).
