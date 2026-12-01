@@ -1,0 +1,148 @@
+@layer badge-base {
+  .vsc-Badge {
+    position: relative;
+
+    font-size: var(--vs-Badge-font-size);
+    font-weight: var(--vs-Badge-font-weight);
+    letter-spacing: var(--vs-Badge-letter-spacing);
+    line-height: var(--vs-Badge-line-height);
+    text-align: center;
+    text-transform: var(--vs-Badge-text-transform, inherit);
+
+    color: var(--vs-Badge-text-color);
+    background-color: var(--vs-Badge-background-color);
+    border-color: var(--vs-Badge-border-color);
+    border-style: var(--vs-Badge-border-style);
+    border-width: var(--vs-Badge-border-width);
+    border-radius: var(--vs-Badge-radius);
+    box-shadow: var(--vs-Badge-box-shadow);
+    text-shadow: var(--vs-Badge-text-shadow, inherit);
+
+    display: inline-grid;
+    visibility: visible;
+    min-inline-size: var(--vs-Badge-height);
+    block-size: var(--vs-Badge-height);
+
+    flex-shrink: 0;
+    grid-template-areas: 'icon-before label icon-after';
+    grid-template-columns: auto 1fr auto;
+    gap: 0;
+    place-content: center center;
+    align-items: center;
+
+    padding: var(--vs-Badge-padding-top, 0) var(--vs-Badge-edge-text-gap, 0)
+      var(--vs-Badge-padding-bottom, 0) var(--vs-Badge-edge-text-gap, 0);
+
+    cursor: default;
+
+    /* clip-path also clips the box-shadow */
+    clip-path: var(--vs-Badge-clip-path, none);
+
+    transform: var(--vs-Badge-transform, none);
+    scale: 1;
+
+    transition: var(--vs-Badge-transition);
+
+    &[aria-hidden] {
+      visibility: hidden;
+
+      scale: 0;
+    }
+
+    &:has([data-slot='icon-before']) {
+      padding-inline-start: var(--vs-Badge-edge-icon-gap);
+    }
+
+    &:has([data-slot='icon-after']) {
+      padding-inline-end: var(--vs-Badge-edge-icon-gap);
+    }
+
+    /* icon only */
+    &:not(:has(.vsc-BadgeLabel)) {
+      display: inline-flex;
+
+      padding: 0;
+    }
+
+    & > [data-slot='icon-before'] {
+      --ovr-Icon-color: var(--vs-Badge-icon-color);
+      --ovr-Icon-size: var(--vs-Badge-icon-size);
+
+      grid-area: icon-before;
+    }
+
+    & > .vsc-BadgeLabel {
+      grid-area: label;
+    }
+
+    & > [data-slot='icon-before'] ~ .vsc-BadgeLabel {
+      margin-inline-start: var(--vs-Badge-label-icon-gap);
+    }
+
+    & > .vsc-BadgeLabel ~ [data-slot='icon-after'] {
+      margin-inline-start: var(--vs-Badge-label-icon-gap);
+    }
+
+    & > [data-slot='icon-after'] {
+      --ovr-Icon-color: var(--vs-Badge-icon-color);
+      --ovr-Icon-size: var(--vs-Badge-icon-size);
+
+      grid-area: icon-after;
+    }
+  }
+}
+
+.vsc-DotBadge {
+  border-radius: 50%;
+  corner-shape: round;
+
+  inline-size: var(--vs-DotBadge-size);
+  min-inline-size: unset;
+  block-size: var(--vs-DotBadge-size);
+
+  padding: 0;
+
+  &[data-with-rim] {
+    outline: var(--vs-DotBadge-rim-width) solid
+      var(--ovr-DotBadge-rim-color, var(--vs-DotBadge-rim-color));
+  }
+
+  &[data-pinging]::before {
+    position: absolute;
+    content: '';
+    inset: 0;
+
+    background-color: var(--vs-Badge-background-color);
+    border-radius: inherit;
+
+    animation: var(--vs-DotBadge-ping-animation) infinite;
+  }
+}
+
+.vsc-BadgeBox {
+  --_offset: calc(var(--ovr-BadgeBox-offset, 0) * 1px);
+  --_translate-x: calc(var(--direction) * 50% - var(--_offset));
+
+  position: relative;
+
+  display: inline-flex;
+
+  & > .vsc-Badge {
+    position: absolute;
+    inset-inline-end: 0;
+
+    translate: var(--_translate-x) var(--_translate-y);
+  }
+
+  &[data-placement='top'] > .vsc-Badge {
+    --_translate-y: calc(-50% + var(--_offset));
+
+    inset-block-start: 0;
+  }
+
+  &[data-placement='bottom'] > .vsc-Badge {
+    --_translate-y: calc(50% - var(--_offset));
+
+    inset-block-end: 0;
+  }
+}

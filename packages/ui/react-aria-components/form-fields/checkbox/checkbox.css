@@ -1,0 +1,79 @@
+.vsc-Checkbox {
+  position: relative;
+
+  font-size: var(--vs-Checkbox-label-font-size);
+  font-weight: var(--vs-Checkbox-label-font-weight);
+  letter-spacing: var(--vs-Checkbox-label-letter-spacing);
+  line-height: var(--vs-Checkbox-label-line-height);
+
+  color: var(--vs-Checkbox-label-color);
+  outline: var(--vs-Checkbox-outline-width) var(--vs-Checkbox-outline-style)
+    var(--vs-Checkbox-outline-color);
+  outline-offset: var(--vs-Checkbox-outline-offset);
+
+  display: flex;
+
+  gap: var(--vs-Checkbox-gap-from-label);
+
+  /* gap: var(--vs-Checkbox-hint-gap-from-label); */
+
+  /* TODO check click area when in checkbox group field */
+
+  /* &::after {
+    content: '';
+    inset-block: 0;
+    inset-inline: 0;
+    position: absolute;
+  } */
+
+  & .vsc-CheckboxIcon {
+    background-color: var(--vs-Checkbox-icon-background-color);
+    border-color: var(--vs-Checkbox-icon-border-color);
+    border-style: var(--vs-Checkbox-icon-border-style);
+    border-width: var(--vs-Checkbox-icon-border-width);
+    border-radius: var(--vs-Checkbox-icon-radius);
+    outline: var(--vs-Checkbox-icon-outline-width)
+      var(--vs-Checkbox-icon-outline-style)
+      var(--vs-Checkbox-icon-outline-color);
+    outline-offset: var(--vs-Checkbox-icon-outline-offset);
+    opacity: var(--vs-Checkbox-icon-opacity);
+
+    display: flex;
+    inline-size: var(--vs-Checkbox-icon-size);
+    block-size: var(--vs-Checkbox-icon-size);
+
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    margin-block: calc((1lh - var(--vs-Checkbox-icon-size)) / 2);
+
+    /* TODO token */
+    margin-inline: 2px;
+  }
+
+  & .vsc-IconChecked,
+  & .vsc-IconIndeterminate {
+    --ovr-Icon-color: var(--vs-Checkbox-icon-check-color);
+    --ovr-Icon-size: var(--vs-Checkbox-icon-check-size);
+
+    display: none;
+  }
+
+  &[data-indeterminate] .vsc-IconIndeterminate {
+    display: block;
+  }
+
+  &[data-selected]:not([data-indeterminate]) .vsc-IconChecked {
+    display: block;
+  }
+
+  /* & .vsc-CheckboxHint {
+    color: var(--vs-Checkbox-hint-color);
+    font-size: var(--vs-Checkbox-hint-font-size);
+    font-weight: var(--vs-Checkbox-hint-font-weight);
+    letter-spacing: var(--vs-Checkbox-hint-letter-spacing);
+    line-height: var(--vs-Checkbox-hint-line-height);
+    margin-inline-start: var(--vs-Checkbox-hint-offset);
+  } */
+}

@@ -1,0 +1,37 @@
+.vsc-TagGroup {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-TagGroup-sibling-gap);
+}
+
+.vsc-TagList {
+  display: flex;
+
+  flex-wrap: wrap;
+  gap: var(--vs-TagList-sibling-gap);
+}
+
+.vsc-Tag {
+  font-size: var(--vs-Tag-font-size);
+  font-weight: var(--vs-Tag-font-weight);
+  letter-spacing: var(--vs-Tag-letter-spacing);
+  line-height: var(--vs-Tag-line-height);
+
+  color: var(--vs-Tag-text-color);
+  background-color: var(--vs-Tag-background-color);
+  border-color: var(--vs-Tag-border-color);
+  border-style: var(--vs-Tag-border-style);
+  border-width: var(--vs-Tag-border-width);
+  border-radius: var(--vs-Tag-radius);
+
+  display: inline-flex;
+  min-block-size: var(--vs-Tag-min-height);
+
+  gap: var(--vs-Tag-sibling-gap);
+  align-items: center;
+
+  padding-inline: var(--vs-Tag-padding-inline);
+
+  cursor: var(--cursor);
+}

@@ -1,0 +1,22 @@
+.vsc-SplitButton {
+  display: inline-flex;
+  isolation: isolate;
+
+  gap: var(--vs-SplitButton-sibling-gap);
+
+  & .vsc-Button[data-focus-visible] {
+    z-index: 1;
+  }
+
+  & .vsc-Button:first-child {
+    border-start-end-radius: var(--vs-SplitButton-adjacent-radius);
+    border-end-end-radius: var(--vs-SplitButton-adjacent-radius);
+
+    flex: 1 1;
+  }
+
+  & .vsc-Button:last-child {
+    border-start-start-radius: var(--vs-SplitButton-adjacent-radius);
+    border-end-start-radius: var(--vs-SplitButton-adjacent-radius);
+  }
+}

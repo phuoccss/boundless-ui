@@ -1,0 +1,16 @@
+.vsc-Separator {
+  background-color: var(--vs-Separator-color);
+  border-style: none;
+  border-radius: var(--vs-Separator-radius);
+
+  block-size: var(--vs-Separator-thickness);
+
+  flex-shrink: 0;
+
+  &:is([aria-orientation='vertical'], [data-orientation='vertical']) {
+    inline-size: var(--vs-Separator-thickness);
+    block-size: auto;
+
+    align-self: stretch;
+  }
+}

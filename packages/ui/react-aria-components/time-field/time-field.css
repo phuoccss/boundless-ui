@@ -1,0 +1,6 @@
+.vsc-TimeField {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-TimeField-sibling-gap);
+}

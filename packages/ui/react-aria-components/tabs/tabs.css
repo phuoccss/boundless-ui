@@ -1,0 +1,350 @@
+.vsc-Tabs {
+  display: flex;
+  isolation: isolate;
+
+  flex-direction: var(--_tabs-direction);
+
+  &[data-orientation='horizontal'] {
+    --_list-direction: row;
+    --_tab-justify-content: center;
+    --_tab-list-grid-areas: 'content-before tablist content-after';
+    --_tab-list-grid-columns: auto 1fr auto;
+    --_tab-list-grid-rows: auto;
+    --_tab-list-scroll-button-height: 100%;
+    --_tab-list-scroller-overflow: auto hidden;
+    --_tabs-direction: column;
+  }
+
+  &[data-orientation='vertical'] {
+    --_list-direction: column;
+    --_tab-justify-content: start;
+    --_tab-list-grid-areas: 'content-before' 'tablist' 'content-after';
+    --_tab-list-grid-columns: auto;
+    --_tab-list-grid-rows: auto 1fr auto;
+    --_tab-list-scroll-button-width: 100%;
+    --_tab-list-scroller-overflow: hidden auto;
+    --_tabs-direction: row;
+  }
+
+  &[data-placement='bottom'] {
+    --_tabs-direction: column-reverse;
+  }
+
+  &[data-placement='end'] {
+    --_tabs-direction: row-reverse;
+  }
+}
+
+.vsc-TabList {
+  background-color: var(--vs-TabList-background-color);
+
+  display: grid;
+
+  flex: 0 0 auto;
+  grid-template-areas: var(--_tab-list-grid-areas);
+  grid-template-rows: var(--_tab-list-grid-rows);
+  grid-template-columns: var(--_tab-list-grid-columns);
+
+  & > [data-slot='content-before'] {
+    grid-area: content-before;
+  }
+
+  & > [data-slot='content-after'] {
+    grid-area: content-after;
+  }
+
+  &[data-justify='start'] [role='tablist'] {
+    justify-content: flex-start;
+  }
+
+  &[data-justify='center'] [role='tablist'] {
+    justify-content: center;
+  }
+
+  &[data-justify='end'] [role='tablist'] {
+    justify-content: flex-end;
+  }
+
+  &[data-justify='stretch'] .vsc-Tab {
+    flex: 1 1 0%;
+  }
+
+  & [role='tablist'] {
+    display: flex;
+
+    flex: 1 1 0%;
+    flex-direction: var(--_list-direction);
+    grid-area: tablist;
+    gap: var(--vs-TabList-sibiling-gap);
+  }
+}
+
+.vsc-TabListScroller {
+  position: relative;
+
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 0;
+
+  flex-direction: var(--_list-direction);
+  grid-area: scroller;
+
+  overflow: var(--_tab-list-scroller-overflow);
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+
+  & .vsc-TabListScrollButton {
+    z-index: 10;
+
+    inline-size: var(--_tab-list-scroll-button-width, var(--vs-Button-height));
+    block-size: var(--_tab-list-scroll-button-height, var(--vs-Button-height));
+
+    translate: 0;
+  }
+}
+
+.vsc-Tab {
+  position: relative;
+
+  font-size: var(--vs-Tab-font-size);
+  font-weight: var(--vs-Tab-font-weight);
+  letter-spacing: var(--vs-Tab-letter-spacing);
+  line-height: var(--vs-Tab-line-height);
+  text-decoration: none;
+  text-transform: var(--vs-Tab-text-transform, inherit);
+
+  color: var(--vs-Tab-text-color);
+  background-color: var(--vs-Tab-background-color);
+  border-color: var(--vs-Tab-border-color);
+  border-style: var(--vs-Tab-border-style);
+  border-width: var(--vs-Tab-border-width);
+  border-radius: var(--vs-Tab-radius);
+  outline-width: var(--vs-Tab-outline-width, revert-layer);
+  outline-style: var(--vs-Tab-outline-style, revert-layer);
+  outline-color: var(--vs-Tab-outline-color, revert-layer);
+  outline-offset: var(--vs-Tab-outline-offset, revert-layer);
+  box-shadow: var(--vs-Tab-box-shadow);
+  text-shadow: var(--vs-Tab-text-shadow, inherit);
+  opacity: var(--vs-Tab-opacity);
+
+  box-sizing: content-box;
+  display: inline-flex;
+  min-block-size: var(--vs-Tab-min-height);
+
+  flex: 0 0 auto;
+  gap: var(--vs-Tab-text-to-icon-gap);
+  align-items: center;
+  justify-content: var(--_tab-justify-content);
+
+  padding: var(--vs-Tab-padding-top, 0) var(--vs-Tab-edge-text-gap, 0)
+    var(--vs-Tab-padding-bottom, 0) var(--vs-Tab-edge-text-gap, 0);
+
+  cursor: var(--cursor);
+  user-select: none;
+
+  /* clip-path also clips the outline and box-shadow: a theme that sets it
+     draws focus inside the shape, e.g. with a negative outline-offset in
+     its focus_visible variant */
+  clip-path: var(--vs-Tab-clip-path, none);
+
+  transform: var(--vs-Tab-transform, none);
+  scale: var(--vs-Tab-scale);
+  translate: var(--vs-Tab-translate-x, 0) var(--vs-Tab-translate-y, 0);
+
+  transition: var(--vs-Tab-transition);
+
+  &[data-focus-visible] {
+    z-index: 1;
+  }
+
+  &[href] {
+    cursor: pointer;
+  }
+
+  &:has([data-slot='icon-before']) {
+    padding-inline-start: var(--vs-Tab-edge-icon-gap);
+  }
+
+  &:has([data-slot='icon-after']) {
+    padding-inline-end: var(--vs-Tab-edge-icon-gap);
+  }
+
+  & .vsc-TabContent {
+    position: relative;
+
+    display: inline-grid;
+
+    grid-template-areas:
+      '. . icon-top . .'
+      'content-before icon-before label icon-after content-after';
+    grid-template-columns: auto auto 1fr auto auto;
+    gap: 0;
+    place-items: center;
+
+    & > [data-slot='icon-top'] {
+      --ovr-Icon-color: var(--vs-Tab-icon-color);
+      --ovr-Icon-size: var(--vs-Tab-icon-size);
+
+      grid-area: icon-top;
+    }
+
+    & > [data-slot='icon-top'] ~ [slot='label'] {
+      margin-block-start: var(--vs-Tab-label-top-icon-gap);
+    }
+
+    & > [data-slot='content-before'] {
+      grid-area: content-before;
+    }
+
+    & > [data-slot='icon-before'] {
+      --ovr-Icon-color: var(--vs-Tab-icon-color);
+      --ovr-Icon-size: var(--vs-Tab-icon-size);
+
+      grid-area: icon-before;
+    }
+
+    & > .vsc-TabLabel {
+      grid-area: label;
+
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & > [data-slot='icon-before'] ~ .vsc-TabLabel {
+      margin-inline-start: var(--vs-Tab-label-icon-gap);
+    }
+
+    & > [data-slot='icon-after'] {
+      --ovr-Icon-color: var(--vs-Tab-icon-color);
+      --ovr-Icon-size: var(--vs-Tab-icon-size);
+
+      grid-area: icon-after;
+
+      margin-inline-start: var(--vs-Tab-label-icon-gap);
+    }
+
+    & > [data-slot='content-after'] {
+      grid-area: content-after;
+    }
+  }
+
+  &[data-content-width='full'] {
+    inline-size: 100%;
+  }
+
+  &[data-label-align='start'] .vsc-TabLabel {
+    text-align: start;
+  }
+
+  &[data-label-align='center'] .vsc-TabLabel {
+    text-align: center;
+  }
+
+  &[data-label-align='end'] .vsc-TabLabel {
+    text-align: end;
+  }
+}
+
+.vsc-TabIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-color: var(--vs-TabIndicator-background-color);
+
+  &[data-transition='none'] {
+    transition: none;
+  }
+
+  &[data-transition='smooth'] {
+    transition: var(--vs-TabIndicator-transition);
+  }
+
+  & .vsc-TabIndicatorLine {
+    position: absolute;
+
+    background-color: var(--vs-TabIndicator-line-color);
+    border-radius: var(--vs-TabIndicator-line-radius);
+
+    .vsc-Tabs[data-orientation='horizontal'] & {
+      inline-size: 100%;
+      block-size: var(--vs-TabIndicator-line-size);
+    }
+
+    .vsc-Tabs[data-placement='top'] &[data-position='start'] {
+      inset-block-start: 0;
+    }
+
+    .vsc-Tabs[data-placement='top'] &[data-position='end'] {
+      inset-block-end: 0;
+    }
+
+    .vsc-Tabs[data-placement='bottom'] &[data-position='start'] {
+      inset-block-end: 0;
+    }
+
+    .vsc-Tabs[data-placement='bottom'] &[data-position='end'] {
+      inset-block-start: 0;
+    }
+
+    .vsc-Tabs[data-orientation='vertical'] & {
+      inline-size: var(--vs-TabIndicator-line-size);
+      block-size: 100%;
+    }
+
+    .vsc-Tabs[data-placement='start'] &[data-position='start'] {
+      inset-inline-start: 0;
+    }
+
+    .vsc-Tabs[data-placement='start'] &[data-position='end'] {
+      inset-inline-end: 0;
+    }
+
+    .vsc-Tabs[data-placement='end'] &[data-position='start'] {
+      inset-inline-end: 0;
+    }
+
+    .vsc-Tabs[data-placement='end'] &[data-position='end'] {
+      inset-inline-start: 0;
+    }
+  }
+}
+
+.vsc-TabPanelList {
+  position: relative;
+
+  border-color: var(--vs-TabPanelList-border-color);
+  border-style: var(--vs-TabPanelList-border-style);
+  border-width: var(--vs-TabPanelList-border-width);
+
+  display: flex;
+  inline-size: var(--tab-panel-width);
+  block-size: var(--tab-panel-height);
+
+  flex: 1 1 auto;
+  flex-direction: var(--_list-direction);
+  align-items: stretch;
+
+  interpolate-size: numeric-only;
+
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.vsc-TabPanel {
+  background-color: var(--vs-TabPanel-background-color);
+  border-color: var(--vs-TabPanel-border-color);
+  border-style: var(--vs-TabPanel-border-style);
+  border-width: var(--vs-TabPanel-border-width);
+
+  flex: 1 0 100%;
+
+  transition: var(--vs-TabPanel-transition);
+
+  overflow: auto;
+
+  &[data-focus-visible] {
+    z-index: 1;
+  }
+}

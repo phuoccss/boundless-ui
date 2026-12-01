@@ -1,0 +1,44 @@
+.vsc-Keyboard {
+  font-family: var(--vs-Keyboard-font-family);
+  font-size: var(--ovr-Keyboard-font-size, var(--vs-Keyboard-font-size));
+  font-weight: var(--ovr-Keyboard-font-weight, var(--vs-Keyboard-font-weight));
+  letter-spacing: var(
+    --ovr-Keyboard-letter-spacing,
+    var(--vs-Keyboard-letter-spacing)
+  );
+  line-height: 1;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  unicode-bidi: embed;
+
+  &:has(&) {
+    gap: var(--vs-Keyboard-sibling-gap);
+  }
+
+  &:not(:has(&)) {
+    color: var(--ovr-Keyboard-text-color, var(--vs-Keyboard-text-color));
+    background-color: var(
+      --ovr-Keyboard-background-color,
+      var(--vs-Keyboard-background-color)
+    );
+    border-color: var(
+      --ovr-Keyboard-border-color,
+      var(--vs-Keyboard-border-color)
+    );
+    border-style: var(--vs-Keyboard-border-style);
+    border-width: var(
+      --ovr-Keyboard-border-width,
+      var(--vs-Keyboard-border-width)
+    );
+    border-radius: var(--vs-Keyboard-radius);
+
+    min-inline-size: var(--vs-Keyboard-min-width);
+    min-block-size: var(--vs-Keyboard-min-height);
+
+    padding: var(--ovr-Keyboard-padding, var(--vs-Keyboard-padding));
+  }
+}

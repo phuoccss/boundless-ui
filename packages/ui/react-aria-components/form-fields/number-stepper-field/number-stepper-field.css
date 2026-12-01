@@ -1,0 +1,31 @@
+.vsc-NumberStepperField {
+  & .vsc-FieldLabelWithHint {
+    margin-block-start: var(--_label-margin-top);
+  }
+
+  & > .vsc-FieldControl {
+    display: flex;
+    inline-size: fit-content;
+
+    gap: var(--vs-NumberStepperField-button-gap-from-input);
+    align-items: center;
+
+    & .vsc-Input {
+      inline-size: fit-content;
+
+      & > input {
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+
+        box-sizing: content-box;
+        inline-size: calc(
+          var(
+              --ovr-NumberStepperField-input-character-count,
+              var(--vs-NumberStepperField-input-character-count)
+            ) *
+            1ch
+        );
+      }
+    }
+  }
+}

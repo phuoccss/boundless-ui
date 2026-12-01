@@ -1,0 +1,135 @@
+.vsc-SelectField {
+  /* intentionally empty */
+}
+
+.vsc-SelectControl {
+  position: relative;
+
+  text-align: start;
+
+  color: var(--vs-SelectControl-text-color);
+  background-color: var(--vs-SelectControl-background-color);
+  border-color: var(--vs-SelectControl-border-color);
+  border-style: var(--vs-SelectControl-border-style);
+  border-width: var(--vs-SelectControl-border-width);
+  border-radius: var(--vs-SelectControl-radius);
+  outline: var(--vs-SelectControl-outline-width)
+    var(--vs-SelectControl-outline-style) var(--vs-SelectControl-outline-color);
+  outline-offset: var(--vs-SelectControl-outline-offset);
+  box-shadow: var(--vs-SelectControl-box-shadow, none);
+
+  display: grid;
+  inline-size: 100%;
+  block-size: var(--vs-SelectControl-height);
+
+  grid-template-areas: 'content-before icon-before trigger content-after';
+  grid-template-columns: auto auto 1fr auto;
+  gap: 0;
+  align-items: center;
+
+  padding: var(--vs-SelectControl-padding-top, 0) 0
+    var(--vs-SelectControl-padding-bottom, 0) 0;
+
+  cursor: var(--cursor);
+
+  & > [data-slot='content-before'] {
+    min-block-size: 0;
+
+    grid-area: content-before;
+  }
+
+  & > [data-slot='icon-before'] {
+    --ovr-Icon-color: var(--vs-SelectControl-icon-color);
+    --ovr-Icon-size: var(--vs-SelectControl-icon-size);
+
+    grid-area: icon-before;
+
+    margin-inline-end: var(--vs-SelectControl-icon-gap-from-value);
+
+    &:first-child {
+      margin-inline-start: var(--vs-SelectControl-padding-left, 0);
+    }
+  }
+
+  & > .vsc-SelectTrigger {
+    font-size: var(--vs-SelectControl-font-size);
+    font-weight: var(--vs-SelectControl-font-weight);
+    letter-spacing: var(--vs-SelectControl-letter-spacing);
+    line-height: var(--vs-SelectControl-line-height);
+
+    background-color: transparent;
+    border: none;
+    outline: none;
+
+    display: grid;
+
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    gap: 0;
+    align-items: center;
+    align-self: stretch;
+
+    padding: 0;
+
+    appearance: none;
+  }
+
+  & .vsc-SelectValue {
+    text-align: start;
+
+    inline-size: 100%;
+
+    grid-area: trigger;
+
+    padding-inline: var(--vs-SelectControl-padding-left, 0)
+      var(--vs-SelectControl-padding-right, 0);
+
+    overflow: clip;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[data-placeholder] {
+      color: var(--vs-SelectControl-placeholder-color);
+    }
+  }
+
+  & [data-slot='content-after'] {
+    min-block-size: 0;
+
+    grid-area: content-after;
+  }
+
+  & .vsc-SelectControls {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-inline-end: var(--vs-SelectField-controls-margin-right, 0);
+
+    pointer-events: none;
+
+    &[data-with-clear-button] .vsc-SelectControlChevronIcon {
+      position: absolute;
+    }
+
+    &[data-with-clear-button]:not([data-empty]) .vsc-SelectControlChevronIcon {
+      visibility: hidden;
+    }
+
+    &[data-with-clear-button][data-empty] .vsc-SelectClearButton {
+      visibility: hidden;
+    }
+  }
+
+  & .vsc-SelectControlChevronIcon {
+    --ovr-Icon-color: var(--vs-SelectControl-chevron-icon-color);
+    --ovr-Icon-size: var(--vs-SelectControl-chevron-icon-size);
+  }
+
+  & .vsc-SelectClearButton {
+    pointer-events: auto;
+  }
+}

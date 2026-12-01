@@ -1,0 +1,12 @@
+.vsc-SearchField {
+  & .vsc-FieldLabelWithHint {
+    margin-block-start: var(--_label-margin-top);
+  }
+
+  & .vsc-Input > input {
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      appearance: none;
+    }
+  }
+}

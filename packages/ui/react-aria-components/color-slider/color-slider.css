@@ -1,0 +1,35 @@
+.vsc-ColorSlider {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-ColorSlider-sibling-gap);
+
+  &[data-orientation='vertical'] {
+    inline-size: fit-content;
+
+    flex-direction: row;
+  }
+}
+
+.vsc-ColorSliderOutput {
+  font-size: var(--vs-ColorSliderOutput-font-size);
+  font-weight: var(--vs-ColorSliderOutput-font-weight);
+  letter-spacing: var(--vs-ColorSliderOutput-letter-spacing);
+  line-height: var(--vs-ColorSliderOutput-line-height);
+
+  color: var(--vs-ColorSliderOutput-text-color);
+}
+
+.vsc-ColorSliderTrack {
+  position: relative;
+
+  border-radius: var(--vs-ColorSliderTrack-radius);
+
+  inline-size: var(--vs-ColorSliderTrack-length);
+  block-size: var(--vs-ColorSliderTrack-thickness);
+
+  .vsc-ColorSlider[data-orientation='vertical'] & {
+    inline-size: var(--vs-ColorSliderTrack-thickness);
+    block-size: var(--vs-ColorSliderTrack-length);
+  }
+}

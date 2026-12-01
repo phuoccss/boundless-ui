@@ -1,0 +1,110 @@
+.vsc-Tooltip {
+  --_gap-from-trigger: var(--vs-Tooltip-gap-from-trigger);
+
+  font-size: var(--vs-Tooltip-font-size);
+  font-weight: var(--vs-Tooltip-font-weight);
+  letter-spacing: var(--vs-Tooltip-letter-spacing);
+  line-height: var(--vs-Tooltip-line-height);
+  text-wrap: pretty;
+
+  outline: none;
+  opacity: 1;
+
+  display: flex;
+  isolation: isolate;
+  max-inline-size: var(--vs-Tooltip-max-width);
+
+  translate: 0 0 0;
+
+  transition: var(--vs-Tooltip-transition);
+
+  &[data-entering],
+  &[data-exiting] {
+    opacity: 0;
+
+    scale: var(--_initial-scale);
+    translate: var(--_slide-origin-x, 0) var(--_slide-origin-y, 0) 0;
+  }
+
+  &[data-with-arrow] {
+    --_gap-from-trigger: calc(
+      var(--vs-Tooltip-gap-from-trigger) + 6px /* arrow height */
+    );
+  }
+
+  &[data-placement='top'] {
+    --_slide-origin-y: var(--vs-Tooltip-slide-origin);
+
+    /* stylelint-disable-next-line property-layout-mappings */
+    margin-bottom: var(--_gap-from-trigger);
+  }
+
+  &[data-placement='bottom'] {
+    --_slide-origin-y: calc(-1 * var(--vs-Tooltip-slide-origin));
+
+    /* stylelint-disable-next-line property-layout-mappings */
+    margin-top: var(--_gap-from-trigger);
+  }
+
+  &[data-placement='left'] {
+    --_slide-origin-x: var(--vs-Tooltip-slide-origin);
+
+    /* stylelint-disable-next-line property-layout-mappings */
+    margin-right: var(--_gap-from-trigger);
+  }
+
+  &[data-placement='right'] {
+    --_slide-origin-x: calc(-1 * var(--vs-Tooltip-slide-origin));
+
+    /* stylelint-disable-next-line property-layout-mappings */
+    margin-left: var(--_gap-from-trigger);
+  }
+
+  & .vsc-OverlayArrow {
+    --ovr-OverlayArrow-blur: var(--vs-Tooltip-background-blur);
+    --ovr-OverlayArrow-border-color: var(--vs-Tooltip-arrow-border-color);
+    --ovr-OverlayArrow-border-style: var(--vs-Tooltip-arrow-border-style);
+    --ovr-OverlayArrow-border-width: var(--vs-Tooltip-arrow-border-width);
+    --ovr-OverlayArrow-fill: var(--vs-Tooltip-background-color);
+
+    z-index: 1;
+  }
+
+  & .vsc-TooltipContent {
+    color: var(--vs-Tooltip-text-color);
+    border-color: var(--vs-Tooltip-border-color);
+    border-style: var(--vs-Tooltip-border-style);
+    border-width: var(--vs-Tooltip-border-width);
+    border-radius: var(--vs-Tooltip-radius);
+    outline: var(--vs-Tooltip-outline-width) var(--vs-Tooltip-outline-style)
+      var(--vs-Tooltip-outline-color);
+    box-shadow: var(--vs-Tooltip-box-shadow);
+
+    inline-size: 100%;
+
+    padding: var(--vs-Tooltip-padding-top, 0) var(--vs-Tooltip-padding-right, 0)
+      var(--vs-Tooltip-padding-bottom, 0) var(--vs-Tooltip-padding-left, 0);
+
+    /* clip-path also clips the outline and box-shadow */
+    clip-path: var(--vs-Tooltip-clip-path, none);
+
+    overflow: auto;
+
+    &::before {
+      position: absolute;
+      content: '';
+      inset: 0;
+      z-index: -1;
+
+      background-color: var(--vs-Tooltip-background-color);
+      border-radius: inherit;
+
+      /* a whole filter list, such as blur plus saturate(), takes over from
+         the background blur */
+      backdrop-filter: var(
+        --vs-Tooltip-backdrop-filter,
+        blur(var(--vs-Tooltip-background-blur))
+      );
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.vsc-Icon {
+  color: var(--ovr-Icon-color, var(--vs-Icon-color, inherit));
+  fill: var(--ovr-Icon-fill, currentColor);
+  stroke: var(--ovr-Icon-stroke, none);
+
+  display: inline-block;
+  inline-size: var(--ovr-Icon-size, var(--vs-Icon-size, 1em));
+  block-size: var(--ovr-Icon-size, var(--vs-Icon-size, 1em));
+
+  flex-shrink: 0;
+
+  [dir='rtl'] &[data-rtl] {
+    scale: -1 1;
+  }
+}

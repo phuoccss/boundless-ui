@@ -1,0 +1,279 @@
+@layer button-base {
+  .vsc-UnstyledButton {
+    position: relative;
+
+    text-decoration: none;
+
+    background-color: transparent;
+    border: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    appearance: none;
+    cursor: var(--cursor);
+    user-select: none;
+  }
+
+  /* put button styles in base layer so icon button styles can override them without the need for increased specificity */
+  .vsc-Button {
+    --_height: var(--ovr-Button-height, var(--vs-Button-height));
+
+    position: relative;
+
+    font-size: var(--vs-Button-font-size);
+    font-weight: var(--vs-Button-font-weight);
+    letter-spacing: var(--vs-Button-letter-spacing);
+    line-height: var(--vs-Button-line-height);
+    text-decoration: none;
+    text-transform: var(--vs-Button-text-transform, revert-layer);
+
+    color: var(--vs-Button-text-color);
+    background-color: var(--vs-Button-background-color);
+    background-image: var(--vs-Button-background-image, none);
+    border-color: var(--vs-Button-border-color);
+    border-style: var(--vs-Button-border-style);
+    border-width: var(--vs-Button-border-width);
+    border-radius: var(--vs-Button-radius);
+    outline-width: var(--vs-Button-outline-width, revert-layer);
+    outline-style: var(--vs-Button-outline-style, revert-layer);
+    outline-color: var(--vs-Button-outline-color, revert-layer);
+    outline-offset: var(--vs-Button-outline-offset, revert-layer);
+    box-shadow: var(--vs-Button-box-shadow);
+    text-shadow: var(--vs-Button-text-shadow, revert-layer);
+    opacity: var(--vs-Button-opacity);
+
+    display: inline-flex;
+    block-size: var(--_height);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--vs-Button-padding-top, 0) var(--vs-Button-edge-text-gap, 0)
+      var(--vs-Button-padding-bottom, 0) var(--vs-Button-edge-text-gap, 0);
+
+    appearance: none;
+    cursor: var(--cursor);
+    user-select: none;
+
+    /* clip-path also clips the outline and box-shadow: a theme that sets it
+       draws focus inside the shape, e.g. with a negative outline-offset in
+       its focus_visible variant */
+    clip-path: var(--vs-Button-clip-path, none);
+
+    transform: var(--vs-Button-transform, none);
+    scale: var(--vs-Button-scale);
+    translate: var(--vs-Button-translate-x, 0) var(--vs-Button-translate-y, 0);
+
+    transition: var(--vs-Button-transition);
+
+    &[href] {
+      cursor: pointer;
+    }
+
+    &:has([data-slot='content-before']) {
+      padding-inline-start: 0;
+    }
+
+    &:has([data-slot='content-after']) {
+      padding-inline-end: 0;
+    }
+
+    &:has([data-slot='icon-before']) {
+      padding-inline-start: var(--vs-Button-edge-icon-gap);
+    }
+
+    &:has([data-slot='icon-after']) {
+      padding-inline-end: var(--vs-Button-edge-icon-gap);
+    }
+
+    & .vsc-ButtonContent {
+      position: relative;
+
+      display: inline-grid;
+
+      grid-template-areas: 'content-before icon-before label icon-after keyboard content-after';
+      grid-template-columns: auto auto 1fr auto auto auto;
+      gap: 0;
+      align-items: center;
+
+      & > [data-slot='content-before'] {
+        grid-area: content-before;
+      }
+
+      & > [data-slot='icon-before'] {
+        --ovr-Icon-color: var(--vs-Button-icon-color);
+        --ovr-Icon-size: var(--vs-Button-icon-size);
+
+        grid-area: icon-before;
+      }
+
+      & > .vsc-ButtonLabel {
+        grid-area: label;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      & > [data-slot='icon-before'] ~ .vsc-ButtonLabel {
+        margin-inline-start: var(--vs-Button-label-icon-gap);
+      }
+
+      & > [data-slot='icon-after'] {
+        --ovr-Icon-color: var(--vs-Button-icon-color);
+        --ovr-Icon-size: var(--vs-Button-icon-size);
+
+        grid-area: icon-after;
+
+        margin-inline-start: var(--vs-Button-label-icon-gap);
+      }
+
+      & > [data-slot='keyboard'] {
+        grid-area: keyboard;
+
+        margin-inline-start: var(--vs-Button-keyboard-gap-from-label);
+
+        & .vsc-Keyboard {
+          --ovr-Keyboard-background-color: var(
+            --vs-Button-keyboard-background-color
+          );
+          --ovr-Keyboard-border-color: var(--vs-Button-keyboard-border-color);
+          --ovr-Keyboard-border-width: var(--vs-Button-keyboard-border-width);
+        }
+      }
+
+      & > [data-slot='content-after'] {
+        grid-area: content-after;
+      }
+    }
+
+    &[data-content-width='full'] .vsc-ButtonContent {
+      inline-size: 100%;
+    }
+
+    &[data-label-align='start'] .vsc-ButtonLabel {
+      text-align: start;
+    }
+
+    &[data-label-align='center'] .vsc-ButtonLabel {
+      text-align: center;
+    }
+
+    &[data-label-align='end'] .vsc-ButtonLabel {
+      text-align: end;
+    }
+
+    &[data-label-align='true-center'] .vsc-ButtonLabel {
+      text-align: center;
+
+      grid-column: 1 / -1;
+    }
+
+    &[data-label-align='true-center']
+      .vsc-ButtonContent:has(
+        > [data-slot='icon-before'],
+        > [data-slot='icon-after']
+      )
+      > .vsc-ButtonLabel {
+      margin-inline: calc(
+        var(--vs-Button-icon-size) + var(--vs-Button-label-icon-gap)
+      );
+    }
+
+    & .vsc-ButtonPending {
+      --ovr-GenericSpinner-fill-color: var(--vs-Button-spinner-fill-color);
+      --ovr-GenericSpinner-size: var(--vs-Button-spinner-size);
+      --ovr-GenericSpinner-track-color: var(--vs-Button-spinner-track-color);
+      --ovr-Icon-color: var(--vs-Button-spinner-fill-color);
+
+      position: absolute;
+
+      display: inline-flex;
+      visibility: hidden;
+    }
+
+    &[data-pending-visible] .vsc-ButtonContent {
+      visibility: hidden;
+    }
+
+    &[data-pending-visible] .vsc-ButtonPending {
+      visibility: visible;
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      & .vsc-ButtonContent,
+      & .vsc-ButtonPending {
+        forced-color-adjust: none;
+      }
+    }
+  }
+}
+
+.vsc-IconButton {
+  inline-size: var(--_height);
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  &[data-compact] {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+
+    inline-size: fit-content;
+    block-size: fit-content;
+
+    clip-path: none;
+
+    &::before {
+      position: absolute;
+      content: '';
+      /* stylelint-disable-next-line property-layout-mappings */
+      top: 50%;
+      /* stylelint-disable-next-line property-layout-mappings */
+      left: 50%;
+
+      background-color: var(--vs-Button-background-color);
+      background-image: var(--vs-Button-background-image, none);
+      border-color: var(--vs-Button-border-color);
+      border-style: var(--vs-Button-border-style);
+      border-width: var(--vs-Button-border-width);
+      border-radius: var(--vs-Button-radius);
+      corner-shape: var(--vs-corner-shape-default);
+      outline-width: var(--vs-Button-outline-width, revert-layer);
+      outline-style: var(--vs-Button-outline-style, revert-layer);
+      outline-color: var(--vs-Button-outline-color, revert-layer);
+      box-shadow: var(--vs-Button-box-shadow);
+
+      inline-size: var(--_height);
+      block-size: var(--_height);
+
+      clip-path: var(--vs-Button-clip-path, none);
+
+      translate: -50% -50%;
+    }
+  }
+}
+
+.vsc-ButtonGroup {
+  display: inline-flex;
+
+  gap: var(--vs-ButtonGroup-sibling-gap);
+
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+}

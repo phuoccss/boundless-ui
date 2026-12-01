@@ -1,0 +1,119 @@
+.vsc-Avatar {
+  --_background-color: var(
+    --ovr-Avatar-background-color,
+    var(--vs-Avatar-background-color)
+  );
+  --_text-color: var(
+    --ovr-Avatar-text-color,
+    contrast-color(var(--_background-color))
+  );
+
+  @supports not (color: contrast-color(#fff)) {
+    --_text-color: oklch(from var(--_background-color) round(1.21 - L) 0 0deg);
+  }
+
+  position: relative;
+
+  font-size: var(--vs-Avatar-font-size);
+  font-weight: var(--vs-Avatar-font-weight);
+  letter-spacing: var(--vs-Avatar-letter-spacing);
+  line-height: var(--vs-Avatar-line-height);
+  text-transform: uppercase;
+
+  color: var(--_text-color);
+  background-color: var(--_background-color);
+  border-radius: var(--vs-Avatar-radius);
+  box-shadow:
+    var(--vs-Avatar-box-shadow, 0 0),
+    0 0 0 var(--ovr-Avatar-rim-width,) var(--ovr-Avatar-rim-color,);
+
+  display: inline-flex;
+  aspect-ratio: 1;
+  inline-size: var(--vs-Avatar-size);
+  block-size: var(--vs-Avatar-size);
+
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  user-select: none;
+
+  & > * {
+    position: absolute;
+  }
+
+  & > img {
+    border-radius: inherit;
+
+    object-fit: cover;
+  }
+
+  & > .vsc-Icon {
+    --ovr-Icon-size: var(--vs-Avatar-icon-size);
+  }
+}
+
+.vsc-AvatarButton {
+  opacity: var(--vs-AvatarButton-opacity);
+
+  cursor: var(--cursor);
+
+  scale: var(--vs-AvatarButton-scale);
+  translate: var(--vs-AvatarButton-translate-x, 0)
+    var(--vs-AvatarButton-translate-y, 0);
+
+  transition: var(--vs-AvatarButton-transition);
+
+  &[href] {
+    cursor: pointer;
+  }
+
+  &::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+
+    background-color: color-mix(
+      in oklch,
+      var(--_text-color) var(--vs-AvatarButton-overlay-opacity),
+      #0000
+    );
+    border-radius: inherit;
+  }
+}
+
+.vsc-AvatarGroup {
+  position: relative;
+
+  display: flex;
+  isolation: isolate;
+
+  &[data-with-rim] .vsc-Avatar {
+    --ovr-Avatar-rim-color: var(
+      --ovr-AvatarGroup-rim-color,
+      var(--vs-AvatarGroup-rim-color)
+    );
+    --ovr-Avatar-rim-width: var(
+      --vs-AvatarGroup-rim-width,
+      calc(var(--vs-AvatarGroup-rim-ratio) * var(--vs-Avatar-size))
+    );
+  }
+
+  .vsc-AvatarButton {
+    translate: 0;
+  }
+
+  & > * + * {
+    margin-inline-start: calc(
+      var(--ovr-AvatarGroup-spacing-ratio) * var(--vs-Avatar-size)
+    );
+  }
+
+  &[data-reverse] > * {
+    z-index: calc(sibling-count() - sibling-index());
+  }
+
+  & > *[data-focus-visible] {
+    z-index: 99 !important;
+  }
+}

@@ -1,0 +1,30 @@
+.vsc-CheckboxField {
+  &[data-layout='inline'] {
+    grid-template-areas:
+      'control label'
+      '. description'
+      'error error';
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--vs-CheckboxField-label-gap-from-control);
+    align-items: center;
+
+    @container form-layout (width > 30rem) {
+      --_margin: calc(var(--vs-FormField-label-column-ratio) * 100%);
+
+      inline-size: calc(100% - var(--_margin));
+
+      margin-inline-start: var(--_margin);
+    }
+
+    & .vsc-FieldControl {
+      /* todo */
+      margin-block: calc(
+        (1lh - var(--vs-CheckboxField-indicator-track-height)) / 2
+      );
+    }
+  }
+
+  & .vsc-Checkbox {
+    line-height: var(--vs-FormField-label-line-height);
+  }
+}

@@ -1,0 +1,110 @@
+.vsc-MeterBar {
+  & .vsc-MeterBarLabel {
+    font-size: var(--vs-MeterBar-label-font-size);
+    font-weight: var(--vs-MeterBar-label-font-weight);
+    letter-spacing: var(--vs-MeterBar-label-letter-spacing);
+    line-height: var(--vs-MeterBar-label-line-height);
+    text-align: start;
+
+    color: var(--vs-MeterBar-label-color);
+
+    margin-block-end: var(--vs-MeterBar-label-gap-from-track);
+  }
+
+  & .vsc-MeterBarValue {
+    font-size: var(--vs-MeterBar-value-font-size);
+    font-weight: var(--vs-MeterBar-value-font-weight);
+    letter-spacing: var(--vs-MeterBar-value-letter-spacing);
+    line-height: var(--vs-MeterBar-value-line-height);
+    text-align: center;
+
+    color: var(--vs-MeterBar-value-color);
+
+    margin-block-start: var(--vs-MeterBar-value-gap-from-track);
+  }
+
+  & .vsc-MeterBarTrack {
+    background-color: var(--vs-MeterBar-track-color);
+    border-radius: var(--vs-MeterBar-track-radius);
+
+    display: flex;
+    block-size: var(--vs-MeterBar-track-height);
+
+    overflow: clip;
+  }
+
+  & .vsc-MeterBarFill {
+    background-color: var(
+      --ovr-MeterBarFill-color,
+      var(--vs-MeterBar-fill-color)
+    );
+
+    inline-size: calc(
+      var(
+          --ovr-MeterBarFill-percentage,
+          var(--ovr-MeterBar-fill-percentage, 0)
+        ) *
+        1%
+    );
+    block-size: 100%;
+
+    flex-shrink: 0;
+
+    transition: var(--vs-MeterBar-fill-transition);
+
+    &:first-child {
+      border-start-start-radius: inherit;
+      border-end-start-radius: inherit;
+    }
+
+    &:last-child {
+      border-start-end-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+  }
+
+  & .vsc-MeterBarLegend {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: var(--vs-MeterBar-legend-sibling-gap);
+    justify-content: center;
+
+    margin-block-start: var(--vs-MeterBar-legend-gap-from-track);
+  }
+
+  & .vsc-MeterBarLegendItem {
+    display: flex;
+
+    align-items: center;
+  }
+
+  & .vsc-ColorSwatch {
+    --ovr-ColorSwatch-size: var(--vs-MeterBar-legend-item-color-swatch-size);
+
+    margin-inline-end: var(
+      --vs-MeterBar-legend-item-color-swatch-gap-from-name
+    );
+  }
+
+  & .vsc-MeterBarLegendItemName {
+    font-size: var(--vs-MeterBar-legend-item-name-font-size);
+    font-weight: var(--vs-MeterBar-legend-item-name-font-weight);
+    letter-spacing: var(--vs-MeterBar-legend-item-name-letter-spacing);
+    line-height: var(--vs-MeterBar-legend-item-name-line-height);
+
+    color: var(--vs-MeterBar-legend-item-name-color);
+
+    margin-inline-end: var(--vs-MeterBar-legend-item-name-gap-from-value);
+  }
+
+  & .vsc-MeterBarLegendItemValue {
+    font-size: var(--vs-MeterBar-legend-item-value-font-size);
+    font-weight: var(--vs-MeterBar-legend-item-value-font-weight);
+    letter-spacing: var(--vs-MeterBar-legend-item-value-letter-spacing);
+    line-height: var(--vs-MeterBar-legend-item-value-line-height);
+    font-variant-numeric: tabular-nums;
+
+    color: var(--vs-MeterBar-legend-item-value-color);
+  }
+}

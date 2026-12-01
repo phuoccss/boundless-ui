@@ -1,0 +1,64 @@
+.vsc-GridList {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-GridList-sibling-gap);
+
+  padding: var(--vs-GridList-padding);
+
+  &[data-orientation='horizontal'] {
+    flex-direction: row;
+  }
+
+  &[data-layout='grid'] {
+    display: grid;
+
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(var(--vs-GridList-grid-min-column-size), 1fr)
+    );
+  }
+}
+
+.vsc-GridListHeader {
+  font-size: var(--vs-GridListHeader-font-size);
+  font-weight: var(--vs-GridListHeader-font-weight);
+  letter-spacing: var(--vs-GridListHeader-letter-spacing);
+  line-height: var(--vs-GridListHeader-line-height);
+
+  color: var(--vs-GridListHeader-text-color);
+
+  padding: var(--vs-GridListHeader-padding);
+}
+
+.vsc-GridListSection {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-GridListSection-sibling-gap);
+}
+
+.vsc-GridListItem {
+  font-size: var(--vs-GridListItem-font-size);
+  font-weight: var(--vs-GridListItem-font-weight);
+  letter-spacing: var(--vs-GridListItem-letter-spacing);
+  line-height: var(--vs-GridListItem-line-height);
+
+  color: var(--vs-GridListItem-text-color);
+  background-color: var(--vs-GridListItem-background-color);
+  border-radius: var(--vs-GridListItem-radius);
+
+  display: flex;
+  min-block-size: var(--vs-GridListItem-min-height);
+
+  align-items: center;
+
+  padding: var(--vs-GridListItem-padding);
+
+  cursor: var(--cursor);
+  user-select: none;
+}
+
+.vsc-GridListLoadMoreItem {
+  min-block-size: var(--vs-GridListLoadMoreItem-min-height);
+}

@@ -1,0 +1,95 @@
+.vsc-ProgressBar {
+  & .vsc-ProgressBarLabel {
+    font-size: var(--vs-ProgressBar-label-font-size);
+    font-weight: var(--vs-ProgressBar-label-font-weight);
+    letter-spacing: var(--vs-ProgressBar-label-letter-spacing);
+    line-height: var(--vs-ProgressBar-label-line-height);
+    text-align: start;
+
+    color: var(--vs-ProgressBar-label-color);
+
+    margin-block-end: var(--vs-ProgressBar-label-gap-from-track);
+  }
+
+  & .vsc-ProgressBarValue {
+    font-size: var(--vs-ProgressBar-value-font-size);
+    font-weight: var(--vs-ProgressBar-value-font-weight);
+    letter-spacing: var(--vs-ProgressBar-value-letter-spacing);
+    line-height: var(--vs-ProgressBar-value-line-height);
+    text-align: center;
+
+    color: var(--vs-ProgressBar-value-color);
+
+    margin-block-start: var(--vs-ProgressBar-value-gap-from-track);
+  }
+
+  & .vsc-ProgressBarTrack {
+    background-color: var(--vs-ProgressBar-track-color);
+    border-radius: var(--vs-ProgressBar-track-radius);
+
+    block-size: var(--vs-ProgressBar-track-height);
+
+    container-type: inline-size;
+    direction: ltr;
+    overflow: clip;
+  }
+
+  & .vsc-ProgressBarFill {
+    position: relative;
+
+    background-color: var(--vs-ProgressBar-fill-color);
+    border-radius: inherit;
+
+    inline-size: calc(var(--ovr-ProgressBar-fill-percentage, 0) * 1%);
+    block-size: 100%;
+
+    transition: var(--vs-ProgressBar-fill-transition);
+
+    overflow: clip;
+  }
+
+  &:is([data-variant='stripe'], [data-variant='stripe-animated']) {
+    --_angle: var(--vs-ProgressBar-stripe-angle);
+    --_color: var(--vs-ProgressBar-stripe-color);
+    --_size: var(--vs-ProgressBar-stripe-size);
+  }
+
+  &:is([data-variant='stripe'], [data-variant='stripe-animated'])
+    .vsc-ProgressBarFill::before {
+    position: absolute;
+    content: '';
+    inset-inline-start: -50%;
+
+    background-image: linear-gradient(
+      var(--_angle),
+      var(--_color) 25%,
+      #0000 25% 50%,
+      var(--_color) 50% 75%,
+      #0000 75%,
+      #0000
+    );
+    background-size: var(--_size) calc(tan(var(--_angle)) * var(--_size));
+
+    inline-size: 200%;
+    block-size: 100%;
+  }
+
+  &[data-variant='stripe-animated'] .vsc-ProgressBarFill::before {
+    animation: _ProgressBarStripe
+      var(--vs-ProgressBar-stripe-animation-duration) linear infinite;
+  }
+
+  &:not([aria-valuenow]) .vsc-ProgressBarFill {
+    inline-size: calc(
+      var(--vs-ProgressBar-indeterminate-fill-percentage, 0) * 1%
+    );
+
+    animation: var(--vs-ProgressBar-indeterminate-animation) infinite;
+  }
+}
+
+@keyframes _ProgressBarStripe {
+  100% {
+    translate: var(--_size);
+  }
+}

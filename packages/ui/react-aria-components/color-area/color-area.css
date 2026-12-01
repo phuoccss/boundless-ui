@@ -1,0 +1,10 @@
+.vsc-ColorArea {
+  position: relative;
+
+  border-radius: var(--vs-ColorArea-radius);
+
+  inline-size: var(--vs-ColorArea-size);
+  block-size: var(--vs-ColorArea-size);
+
+  touch-action: none;
+}

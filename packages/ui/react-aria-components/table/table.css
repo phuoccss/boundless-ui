@@ -1,0 +1,74 @@
+.vsc-ResizableTableContainer {
+  inline-size: 100%;
+  max-block-size: var(--vs-ResizableTableContainer-max-height);
+
+  overflow: auto;
+}
+
+.vsc-Table {
+  border-color: var(--vs-Table-border-color);
+  border-style: var(--vs-Table-border-style);
+  border-width: var(--vs-Table-border-width);
+
+  inline-size: 100%;
+
+  border-collapse: collapse;
+}
+
+.vsc-TableColumn {
+  position: relative;
+
+  font-size: var(--vs-TableColumn-font-size);
+  font-weight: var(--vs-TableColumn-font-weight);
+  letter-spacing: var(--vs-TableColumn-letter-spacing);
+  line-height: var(--vs-TableColumn-line-height);
+  text-align: start;
+
+  color: var(--vs-TableColumn-text-color);
+
+  padding: var(--vs-TableColumn-padding);
+}
+
+.vsc-TableColumnResizer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+
+  inline-size: var(--vs-TableColumnResizer-hit-size);
+
+  touch-action: none;
+}
+
+.vsc-TableFooter {
+  border-block-start: var(--vs-TableFooter-border-width)
+    var(--vs-TableFooter-border-style) var(--vs-TableFooter-border-color);
+}
+
+.vsc-TableRow {
+  --_level: attr(data-level type(<number>), 0);
+
+  background-color: var(--vs-TableRow-background-color);
+}
+
+.vsc-TableCell {
+  font-size: var(--vs-TableCell-font-size);
+  font-weight: var(--vs-TableCell-font-weight);
+  letter-spacing: var(--vs-TableCell-letter-spacing);
+  line-height: var(--vs-TableCell-line-height);
+  text-align: start;
+
+  color: var(--vs-TableCell-text-color);
+
+  padding: var(--vs-TableCell-padding);
+
+  &[data-tree-column] {
+    padding-inline-start: calc(
+      var(--vs-TableCell-padding-inline-start) +
+        var(--vs-TableCell-tree-level-indent) * var(--_level, 0)
+    );
+  }
+}
+
+.vsc-TableLoadMoreItem {
+  block-size: var(--vs-TableLoadMoreItem-height);
+}

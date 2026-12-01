@@ -1,0 +1,22 @@
+.vsc-CheckboxGroupItem {
+}
+
+.vsc-CheckboxGroupField {
+  & .vsc-FieldLabel {
+    margin-block-start: var(--vs-CheckboxGroupField-label-margin-top, 0);
+  }
+
+  & .vsc-CheckboxItemList {
+    display: flex;
+
+    gap: var(--vs-CheckboxGroupField-item-to-item-gap);
+  }
+
+  &[data-orientation='horizontal'] .vsc-CheckboxItemList {
+    flex-direction: row;
+  }
+
+  &[data-orientation='vertical'] .vsc-CheckboxItemList {
+    flex-direction: column;
+  }
+}

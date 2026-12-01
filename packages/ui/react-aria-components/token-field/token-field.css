@@ -1,0 +1,38 @@
+.vsc-TokenField {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-TokenField-sibling-gap);
+}
+
+.vsc-TokenInput {
+  color: var(--vs-TokenInput-text-color);
+  background-color: var(--vs-TokenInput-background-color);
+  border-color: var(--vs-TokenInput-border-color);
+  border-style: var(--vs-TokenInput-border-style);
+  border-width: var(--vs-TokenInput-border-width);
+  border-radius: var(--vs-TokenInput-radius);
+  box-shadow: var(--vs-TokenInput-box-shadow, none);
+
+  display: flex;
+  min-block-size: var(--vs-TokenInput-min-height);
+
+  flex-wrap: wrap;
+  gap: var(--vs-TokenInput-sibling-gap);
+  align-items: center;
+
+  padding: var(--vs-TokenInput-padding);
+}
+
+.vsc-Token {
+  font-size: var(--vs-Token-font-size);
+  font-weight: var(--vs-Token-font-weight);
+  letter-spacing: var(--vs-Token-letter-spacing);
+  line-height: var(--vs-Token-line-height);
+
+  color: var(--vs-Token-text-color);
+  background-color: var(--vs-Token-background-color);
+  border-radius: var(--vs-Token-radius);
+
+  padding-inline: var(--vs-Token-padding-inline);
+}

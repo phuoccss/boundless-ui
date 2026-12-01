@@ -1,0 +1,72 @@
+.vsc-Loader {
+  display: inline-flex;
+
+  &:has(.vsc-LoadingBar) {
+    display: block;
+  }
+}
+
+.vsc-Spin {
+  display: inline-flex;
+
+  mask: var(--vs-Spin-mask);
+
+  animation: var(--vs-Spin-animation) infinite;
+
+  & > * {
+    animation: var(--vs-Spin-counter-animation) infinite;
+  }
+}
+
+.vsc-GenericSpinner {
+  --ovr-Ring-fill-animation: var(--vs-GenericSpinner-fill-animation);
+  --ovr-Ring-fill-color: var(
+    --ovr-GenericSpinner-fill-color,
+    var(--vs-GenericSpinner-fill-color)
+  );
+  --ovr-Ring-fill-percentage: var(--vs-GenericSpinner-fill-percentage);
+  --ovr-Ring-fill-rotation-animation: var(
+    --vs-GenericSpinner-fill-rotation-animation
+  );
+  --ovr-Ring-size: var(
+    --ovr-GenericSpinner-size,
+    var(--vs-GenericSpinner-size)
+  );
+  --ovr-Ring-track-border-color: var(--vs-GenericSpinner-track-border-color);
+  --ovr-Ring-track-border-width: var(--vs-GenericSpinner-track-border-width);
+  --ovr-Ring-track-color: var(
+    --ovr-GenericSpinner-track-color,
+    var(--vs-GenericSpinner-track-color)
+  );
+  --ovr-Ring-track-width: var(--vs-GenericSpinner-track-width);
+
+  display: inline-flex;
+}
+
+.vsc-LoadingBar {
+  position: relative;
+
+  background-color: var(--vs-LoadingBar-track-color);
+  border-radius: var(--vs-LoadingBar-track-radius);
+
+  block-size: var(--vs-LoadingBar-track-height);
+
+  container-type: inline-size;
+
+  overflow: clip;
+
+  & .vsc-LoadingBarFill {
+    position: absolute;
+
+    /* stylelint-disable-next-line property-layout-mappings */
+    left: 0;
+
+    background-color: var(--vs-LoadingBar-fill-color);
+    border-radius: inherit;
+
+    inline-size: calc(var(--vs-LoadingBar-fill-percentage, 0) * 1%);
+    block-size: 100%;
+
+    animation: var(--vs-LoadingBar-animation) infinite;
+  }
+}

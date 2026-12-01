@@ -1,0 +1,41 @@
+{
+  "name": "@visualsonata/boundless-ui",
+  "version": "0.0.1",
+  "description": "Visual Sonata themeless component libraries",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phuoccss/boundless-ui.git",
+    "directory": "packages/ui"
+  },
+  "files": [
+    "common",
+    "react-aria-components",
+    "shared",
+    "LICENSE.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./icon": "./shared/icon.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@phuoccss/tooling": "catalog:",
+    "@react-types/shared": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "clsx": "catalog:",
+    "motion": "catalog:",
+    "react": "catalog:",
+    "react-aria": "catalog:",
+    "react-aria-components": "catalog:",
+    "react-dom": "catalog:",
+    "react-stately": "catalog:",
+    "typescript": "catalog:"
+  },
+  "preferUnplugged": true
+}

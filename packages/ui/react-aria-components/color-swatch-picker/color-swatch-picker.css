@@ -1,0 +1,23 @@
+.vsc-ColorSwatchPicker {
+  display: flex;
+
+  flex-wrap: wrap;
+  gap: var(--vs-ColorSwatchPicker-sibling-gap);
+
+  &[data-layout='grid'] {
+    display: grid;
+
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(var(--vs-ColorSwatchPicker-grid-min-column-size), 1fr)
+    );
+  }
+}
+
+.vsc-ColorSwatchPickerItem {
+  display: inline-flex;
+
+  padding: var(--vs-ColorSwatchPickerItem-padding);
+
+  cursor: var(--cursor);
+}

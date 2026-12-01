@@ -1,0 +1,7 @@
+{
+  "extends": "@phuoccss/tooling/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["*.ts", "tasks/**/*.ts"]
+}

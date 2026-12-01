@@ -1,0 +1,48 @@
+name: Publish
+
+# Publishes the packages whose version isn't on npm yet (tasks/publish.ts),
+# with trusted publishing: each package's npm settings name this repository
+# and this workflow file. This repository is a mirror of the monorepo's oss/
+# folder, whose Changesets version PR bumps the versions; the monorepo's own
+# packages wait for the versions published here.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - packages/*/package.json
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  # tags and releases
+  contents: write
+  # npm trusted publishing
+  id-token: write
+
+jobs:
+  publish:
+    if: ${{ github.repository == 'phuoccss/boundless-ui' }}
+    name: Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+        with:
+          runtime: node
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm i --frozen-lockfile --ignore-scripts
+
+      - name: Publish
+        run: node tasks/publish.ts
+        env:
+          GH_TOKEN: ${{ github.token }}

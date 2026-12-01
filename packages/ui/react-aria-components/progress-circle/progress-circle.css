@@ -1,0 +1,47 @@
+.vsc-ProgressCircle {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  & .vsc-ProgressCircleValue {
+    position: absolute;
+
+    font-size: var(--vs-ProgressCircle-value-font-size);
+    font-weight: var(--vs-ProgressCircle-value-font-weight);
+    letter-spacing: var(--vs-ProgressCircle-value-letter-spacing);
+    line-height: var(--vs-ProgressCircle-value-line-height);
+    text-align: center;
+
+    color: var(--vs-ProgressCircle-value-color);
+  }
+
+  & .vsc-Ring {
+    --ovr-Ring-fill-color: var(
+      --ovr-ProgressCircle-fill-color,
+      var(--vs-ProgressCircle-fill-color)
+    );
+    --ovr-Ring-fill-transition: var(--vs-ProgressCircle-fill-transition);
+    --ovr-Ring-size: var(
+      --ovr-ProgressCircle-size,
+      var(--vs-ProgressCircle-size)
+    );
+    --ovr-Ring-track-border-color: var(--vs-ProgressCircle-track-border-color);
+    --ovr-Ring-track-border-width: var(--vs-ProgressCircle-track-border-width);
+    --ovr-Ring-track-color: var(
+      --ovr-ProgressCircle-track-color,
+      var(--vs-ProgressCircle-track-color)
+    );
+    --ovr-Ring-track-width: var(--vs-ProgressCircle-track-width);
+  }
+
+  &:not([aria-valuenow]) {
+    --ovr-Ring-fill-percentage: var(
+      --vs-ProgressCircle-indeterminate-fill-percentage
+    );
+
+    animation: var(--vs-ProgressCircle-indeterminate-animation) infinite;
+  }
+}
