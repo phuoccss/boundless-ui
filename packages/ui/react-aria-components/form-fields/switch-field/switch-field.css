@@ -1,0 +1,113 @@
+.vsc-SwitchField {
+  &[data-layout='inline'] {
+    grid-template-areas:
+      'control label'
+      '. description'
+      '. error';
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--vs-SwitchField-label-gap-from-control);
+    align-items: center;
+
+    @container form-layout (width > 30rem) {
+      --_margin: calc(var(--vs-FormField-label-column-ratio) * 100%);
+
+      inline-size: calc(100% - var(--_margin));
+
+      margin-inline-start: var(--_margin);
+    }
+
+    & .vsc-FieldControl {
+      margin-block: calc(
+        (1lh - var(--vs-SwitchField-indicator-track-height)) / 2
+      );
+    }
+  }
+
+  & .vsc-SwitchFieldIndicatorTrack {
+    position: relative;
+
+    background-color: transparent;
+    background-image: linear-gradient(
+      to right,
+      var(--vs-SwitchField-indicator-track-background-color),
+      var(--vs-SwitchField-indicator-track-background-color)
+    );
+    background-repeat: no-repeat;
+    background-position-x: calc(
+      -1 * var(--vs-SwitchField-indicator-track-width)
+    );
+    border-color: var(--vs-SwitchField-indicator-track-border-color);
+    border-style: var(--vs-SwitchField-indicator-track-border-style);
+    border-width: var(--vs-SwitchField-indicator-track-border-width);
+    border-radius: var(--vs-SwitchField-indicator-track-radius);
+    outline: var(--vs-SwitchField-indicator-outline-width)
+      var(--vs-SwitchField-indicator-outline-style)
+      var(--vs-SwitchField-indicator-outline-color);
+    outline-offset: var(--vs-SwitchField-indicator-outline-offset);
+    box-shadow: var(--vs-SwitchField-indicator-box-shadow);
+
+    display: flex;
+    inline-size: var(--vs-SwitchField-indicator-track-width);
+    block-size: var(--vs-SwitchField-indicator-track-height);
+
+    align-items: center;
+
+    transition: var(--vs-SwitchField-indicator-track-transition);
+
+    /* 100cqi is the track's inner width, the thumb's travel */
+    container-type: inline-size;
+  }
+
+  & .vsc-SwitchFieldIndicatorThumb {
+    position: absolute;
+    inset-inline-start: 0;
+
+    background-color: var(
+      --vs-SwitchField-indicator-thumb-background-color,
+      rgb(255 255 255 / 50%)
+    );
+    border-color: var(--vs-SwitchField-indicator-thumb-border-color);
+    border-style: var(--vs-SwitchField-indicator-thumb-border-style);
+    border-width: var(--vs-SwitchField-indicator-thumb-border-width);
+    border-radius: var(--vs-SwitchField-indicator-thumb-radius);
+
+    inline-size: var(--vs-SwitchField-indicator-thumb-width);
+    block-size: var(--vs-SwitchField-indicator-thumb-height);
+
+    transition: var(--vs-SwitchField-indicator-thumb-transition);
+  }
+
+  &[data-pressed] {
+    & .vsc-SwitchFieldIndicatorThumb {
+      inline-size: calc(
+        var(--vs-SwitchField-indicator-thumb-width) +
+          var(--vs-SwitchField-indicator-thumb-extra-stretch-width)
+      );
+    }
+  }
+
+  &:has(input:checked) {
+    & .vsc-SwitchFieldIndicatorTrack {
+      background-position-x: 100%;
+    }
+
+    & .vsc-SwitchFieldIndicatorThumb {
+      translate: calc(
+        var(--direction) *
+          (100cqi - var(--vs-SwitchField-indicator-thumb-width))
+      );
+    }
+  }
+
+  &:has(input:checked)[data-pressed] {
+    & .vsc-SwitchFieldIndicatorThumb {
+      translate: calc(
+        var(--direction) *
+          (
+            100cqi - var(--vs-SwitchField-indicator-thumb-width) -
+              var(--vs-SwitchField-indicator-thumb-extra-stretch-width)
+          )
+      );
+    }
+  }
+}

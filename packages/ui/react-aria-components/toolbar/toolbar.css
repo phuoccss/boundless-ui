@@ -1,0 +1,10 @@
+.vsc-Toolbar {
+  display: flex;
+  isolation: isolate;
+
+  gap: var(--vs-Toolbar-sibling-gap);
+
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+}

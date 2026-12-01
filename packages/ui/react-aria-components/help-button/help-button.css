@@ -1,0 +1,18 @@
+.vsc-HelpButton {
+  inline-size: fit-content;
+  block-size: fit-content;
+
+  &::before {
+    position: absolute;
+    content: '';
+    /* stylelint-disable-next-line property-layout-mappings */
+    top: 50%;
+    /* stylelint-disable-next-line property-layout-mappings */
+    left: 50%;
+
+    inline-size: var(--vs-Button-height);
+    block-size: var(--vs-Button-height);
+
+    translate: -50% -50%;
+  }
+}

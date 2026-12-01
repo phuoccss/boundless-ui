@@ -1,0 +1,57 @@
+# env files
+.env
+.env.*
+!.env.example
+
+# Dependency directories
+node_modules
+.pnp
+.pnp.js
+
+# Testing
+coverage
+playwright-report
+test-results
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log
+
+# Misc
+.DS_Store
+*.pem
+
+# Generated
+*.gen
+*.gen.*
+*.min.*
+
+# Common
+.astro
+.cache
+.eslintcache
+.rolldown.cache
+.rollup.cache
+.sonda
+.tanstack
+.turbo
+*.tsbuildinfo
+dist*
+temp
+
+# Cloudflare
+.wrangler
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+!.dev.vars.schema
+worker-configuration.d.ts
+
+# Supabase
+**/supabase/.branches
+**/supabase/.temp
+
+# VS
+.vsui

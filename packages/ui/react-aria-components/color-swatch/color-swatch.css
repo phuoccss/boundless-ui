@@ -1,0 +1,21 @@
+.vsc-ColorSwatch {
+  --_color: var(--ovr-ColorSwatch-color);
+  --_grid-size: var(--vs-ColorSwatch-transparency-grid-size);
+  --_size: var(--ovr-ColorSwatch-size, var(--vs-ColorSwatch-size));
+
+  background:
+    linear-gradient(var(--_color), var(--_color)),
+    repeating-conic-gradient(
+        var(--vs-ColorSwatch-transparency-grid-color1) 0% 25%,
+        var(--vs-ColorSwatch-transparency-grid-color2) 0% 50%
+      )
+      50% / var(--_grid-size) var(--_grid-size);
+  border-color: var(--vs-ColorSwatch-border-color);
+  border-style: var(--vs-ColorSwatch-border-style);
+  border-width: var(--vs-ColorSwatch-border-width);
+  border-radius: var(--vs-ColorSwatch-radius);
+
+  display: inline-block;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}

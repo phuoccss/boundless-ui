@@ -1,0 +1,25 @@
+{
+  "clear": "clear",
+  "close": "close",
+  "pending": "pending",
+  "help": "help",
+
+  "copy": "copy",
+  "copied": "copied",
+  "copy_failed": "failed to copy",
+
+  "switch_to_light_mode": "switch to light mode",
+  "switch_to_dark_mode": "switch to dark mode",
+
+  "decrement": "decrement",
+  "increment": "increment",
+
+  "required": "required",
+  "optional": "optional",
+
+  "show_password": "show password",
+  "hide_password": "hide password",
+
+  "scroll_backward": "scroll backward",
+  "scroll_forward": "scroll forward"
+}

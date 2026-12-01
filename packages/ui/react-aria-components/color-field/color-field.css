@@ -1,0 +1,6 @@
+.vsc-ColorField {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-ColorField-sibling-gap);
+}

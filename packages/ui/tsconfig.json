@@ -1,0 +1,22 @@
+{
+  "extends": "@phuoccss/tooling/tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["dom", "esnext"],
+    "outDir": "./dist",
+    "paths": {
+      "visualsonata:theme/appearance-mode.tsx": [
+        "./shared/appearance-mode-mock.tsx"
+      ],
+      "visualsonata:theme/assets-generated/component-variants.ts": [
+        "./shared/component-variants.ts"
+      ],
+      "visualsonata:theme/assets-generated/sprite-sheets.ts": [
+        "./shared/sprite-sheets.ts"
+      ],
+      "visualsonata:ui/*": ["./react-aria-components/*", "./common/*"]
+    }
+  },
+  "include": ["**/*", "**/*.json"],
+  "exclude": ["dist*", "node_modules"]
+}

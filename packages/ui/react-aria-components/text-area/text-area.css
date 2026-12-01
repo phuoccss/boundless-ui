@@ -1,0 +1,73 @@
+.vsc-TextArea {
+  --_padding-block: calc((var(--vs-FormField-control-height) - 1lh) / 2);
+
+  font-size: var(--vs-TextArea-font-size);
+  font-weight: var(--vs-TextArea-font-weight);
+  letter-spacing: var(--vs-TextArea-letter-spacing);
+  line-height: var(--vs-TextArea-line-height);
+
+  color: var(--vs-TextArea-text-color);
+  background-color: var(--vs-TextArea-background-color);
+  border-color: var(--vs-TextArea-border-color);
+  border-style: var(--vs-TextArea-border-style);
+  border-width: var(--vs-TextArea-border-width);
+  border-radius: var(--vs-TextArea-radius);
+  outline: var(--vs-TextArea-outline-width) var(--vs-TextArea-outline-style)
+    var(--vs-TextArea-outline-color);
+  outline-offset: var(--vs-TextArea-outline-offset);
+  box-shadow: var(--vs-TextArea-box-shadow, none);
+
+  display: flex;
+  inline-size: 100%;
+
+  flex-direction: column;
+
+  & > textarea {
+    background-color: transparent;
+    border: none;
+    outline: none;
+
+    inline-size: 100%;
+    min-block-size: calc(
+      var(--ovr-TextArea-row-count, var(--vs-TextArea-row-count-min)) * 1lh +
+        2 * var(--_padding-block)
+    );
+    max-block-size: calc(
+      var(--ovr-TextArea-row-count, var(--vs-TextArea-row-count-max)) * 1lh +
+        2 * var(--_padding-block)
+    );
+
+    grid-area: input;
+    align-self: center;
+
+    padding: var(--_padding-block) var(--vs-TextArea-edge-text-gap);
+
+    appearance: none;
+
+    field-sizing: content;
+
+    overflow: auto;
+
+    &::placeholder {
+      color: var(--vs-TextArea-placeholder-color);
+      opacity: 1;
+    }
+
+    /* assume placeholder is provided in the currently active language */
+    [dir='rtl']
+      &:not(
+        [inputmode='decimal'],
+        [inputmode='email'],
+        [inputmode='numeric'],
+        [inputmode='tel'],
+        [inputmode='url']
+      ):placeholder-shown {
+      direction: rtl;
+    }
+
+    &:autofill {
+      /* prevent background-color change */
+      transition: background-color 31557600s 31557600s;
+    }
+  }
+}

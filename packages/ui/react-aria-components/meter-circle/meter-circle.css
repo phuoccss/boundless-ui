@@ -1,0 +1,30 @@
+.vsc-MeterCircle {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  & .vsc-MeterCircleValue {
+    position: absolute;
+
+    font-size: var(--vs-MeterCircle-value-font-size);
+    font-weight: var(--vs-MeterCircle-value-font-weight);
+    letter-spacing: var(--vs-MeterCircle-value-letter-spacing);
+    line-height: var(--vs-MeterCircle-value-line-height);
+    text-align: center;
+
+    color: var(--vs-MeterCircle-value-color);
+  }
+
+  & .vsc-Ring {
+    --ovr-Ring-fill-color: var(--vs-MeterCircle-fill-color);
+    --ovr-Ring-fill-transition: var(--vs-MeterCircle-fill-transition);
+    --ovr-Ring-size: var(--vs-MeterCircle-size);
+    --ovr-Ring-track-border-color: var(--vs-MeterCircle-track-border-color);
+    --ovr-Ring-track-border-width: var(--vs-MeterCircle-track-border-width);
+    --ovr-Ring-track-color: var(--vs-MeterCircle-track-color);
+    --ovr-Ring-track-width: var(--vs-MeterCircle-track-width);
+  }
+}

@@ -1,0 +1,132 @@
+.vsc-ToastList {
+  position: fixed;
+
+  /* gap: var(--vs-ToastList-gap); */
+  inset: 0;
+  z-index: var(--vs-ToastList-layer);
+
+  display: flex;
+  isolation: isolate;
+
+  flex-direction: column;
+
+  pointer-events: none;
+
+  /* TODO seems like x and y are mixed up, use horizontal/vertical similar to checkbox group field */
+
+  &[data-placement-x='top'] {
+    inset-block-start: var(--vs-ToastList-inset-x);
+  }
+
+  &[data-placement-x='bottom'] {
+    inset-block-end: var(--vs-ToastList-inset-x);
+  }
+
+  [dir='ltr'] &[data-placement-y='end'] {
+    inset-inline-end: var(--vs-ToastList-inset-y);
+  }
+
+  [dir='rtl'] &[data-placement-y='end'] {
+    inset-inline-start: var(--vs-ToastList-inset-y);
+  }
+}
+
+.vsc-Toast {
+  font-size: var(--vs-Toast-description-font-size);
+  line-height: var(--vs-Toast-description-line-height);
+
+  background-color: var(--vs-Toast-background-color);
+  border-color: var(--vs-Toast-border-color);
+  border-style: var(--vs-Toast-border-style);
+  border-width: var(--vs-Toast-border-width);
+  border-radius: var(--vs-Toast-radius);
+
+  display: grid;
+
+  grid-template-columns: auto 1fr auto auto;
+
+  padding: var(--vs-Toast-padding-top, 0) var(--vs-Toast-padding-right, 0)
+    var(--vs-Toast-padding-bottom, 0) var(--vs-Toast-padding-left, 0);
+
+  pointer-events: auto;
+
+  &:has([slot='title']) {
+    font-size: var(--vs-Toast-title-font-size);
+    line-height: var(--vs-Toast-title-line-height);
+  }
+
+  & > .vsc-Icon {
+    --ovr-Icon-color: var(--vs-Toast-icon-color);
+    --ovr-Icon-size: var(--vs-Toast-icon-size);
+
+    grid-row: 1;
+    grid-column: 1;
+
+    margin-block: calc((1lh - var(--vs-Toast-icon-size)) / 2);
+    margin-inline-end: var(--vs-Toast-icon-gap-from-content);
+  }
+
+  & > [slot='title'] {
+    font-size: var(--vs-Toast-title-font-size);
+    font-weight: var(--vs-Toast-title-font-weight);
+    letter-spacing: var(--vs-Toast-title-letter-spacing);
+    line-height: var(--vs-Toast-title-line-height);
+
+    color: var(--vs-Toast-title-color);
+
+    grid-column: 2;
+
+    margin-block-end: var(--vs-Toast-title-gap-from-description);
+  }
+
+  & > [slot='description'] {
+    font-size: var(--vs-Toast-description-font-size);
+    font-weight: var(--vs-Toast-description-font-weight);
+    letter-spacing: var(--vs-Toast-description-letter-spacing);
+    line-height: var(--vs-Toast-description-line-height);
+
+    color: var(--vs-Toast-description-color);
+
+    grid-column: 2;
+  }
+
+  & > .vsc-ToastActions {
+    display: inline-flex;
+
+    grid-column: 2;
+    gap: var(--vs-Toast-actions-item-gap);
+
+    margin-block-start: var(--vs-Toast-actions-vertical-gap-from-descriptions);
+
+    & > * {
+      flex: 0 0 auto;
+    }
+  }
+
+  &[data-inline] {
+    align-items: center;
+
+    & > .vsc-ToastActions {
+      grid-column: 3;
+
+      margin-block-start: 0;
+      margin-inline-start: var(
+        --vs-Toast-actions-horizontal-gap-from-descriptions
+      );
+    }
+  }
+
+  & > div:has([slot='close']) {
+    display: inline-flex;
+    block-size: fit-content;
+
+    grid-row: 1;
+    grid-column: 4;
+
+    margin-inline-start: var(--vs-Toast-dismiss-button-gap-from-content);
+  }
+
+  &:not([data-inline]) > div:has([slot='close']) {
+    translate: 0 calc(1lh / 2 - 50%);
+  }
+}

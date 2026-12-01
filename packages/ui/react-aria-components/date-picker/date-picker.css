@@ -1,0 +1,6 @@
+.vsc-DatePicker {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-DatePicker-sibling-gap);
+}

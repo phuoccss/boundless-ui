@@ -1,0 +1,33 @@
+{
+  "name": "boundless-ui",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "vp check --fix",
+    "lint": "eslint --fix",
+    "lint:styles": "stylelint **/*.css",
+    "prepare": "vp config"
+  },
+  "devDependencies": {
+    "@phuoccss/tooling": "catalog:",
+    "eslint": "catalog:",
+    "stylelint": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "lts",
+      "onFail": "download"
+    }
+  }
+}

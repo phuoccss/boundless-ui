@@ -1,0 +1,42 @@
+.vsc-NumberField {
+  & .vsc-FieldLabelWithHint {
+    margin-block-start: var(--_label-margin-top);
+  }
+
+  & .vsc-Input {
+    & > input {
+      font-variant-numeric: tabular-nums;
+    }
+
+    & > [data-slot='content-after'] {
+      display: flex;
+      min-block-size: 0;
+
+      align-self: stretch;
+    }
+  }
+
+  & .vsc-NumberFieldSteppers {
+    border-inline-start: var(--vs-Input-border-width)
+      var(--vs-Input-border-style) var(--vs-Input-border-color);
+
+    display: flex;
+
+    flex-direction: column;
+    gap: 0;
+
+    margin-inline-start: var(--vs-NumberField-steppers-gap-from-input);
+
+    overflow: hidden;
+
+    & .vsc-Button {
+      border-radius: 0;
+
+      min-block-size: 0;
+
+      flex: 1 1 auto;
+
+      translate: 0;
+    }
+  }
+}

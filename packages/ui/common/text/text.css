@@ -1,0 +1,43 @@
+.vsc-Text {
+  font-family: var(--vs-Text-font-family);
+  font-size: var(--vs-Text-font-size);
+  font-weight: var(--vs-Text-font-weight);
+  letter-spacing: var(--vs-Text-letter-spacing);
+  line-height: var(--vs-Text-line-height);
+  font-variant-numeric: var(--_slashed-zero) var(--_numeric-spacing);
+
+  color: var(--vs-Text-color);
+
+  &[data-tabular] {
+    --_numeric-spacing: tabular-nums;
+  }
+
+  &[data-slashed-zero] {
+    --_slashed-zero: slashed-zero;
+  }
+
+  &[data-align='start'] {
+    text-align: start;
+  }
+
+  &[data-align='center'] {
+    text-align: center;
+  }
+
+  &[data-align='end'] {
+    text-align: end;
+  }
+
+  &[data-wrap='balance'] {
+    text-wrap: balance;
+  }
+
+  &[data-wrap='pretty'] {
+    text-wrap: pretty;
+  }
+
+  /* underline thickness, offset, style */
+
+  /* & u {
+  } */
+}

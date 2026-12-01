@@ -1,0 +1,101 @@
+.vsc-Radio {
+  font-size: var(--vs-Radio-label-font-size);
+  font-weight: var(--vs-Radio-label-font-weight);
+  letter-spacing: var(--vs-Radio-label-letter-spacing);
+  line-height: var(--vs-Radio-label-line-height);
+
+  color: var(--vs-Radio-label-color);
+  outline: var(--vs-Radio-outline-width) var(--vs-Radio-outline-style)
+    var(--vs-Radio-outline-color);
+  outline-offset: var(--vs-Radio-outline-offset);
+
+  display: flex;
+
+  gap: var(--vs-Radio-icon-to-label-gap);
+
+  &::after {
+    position: absolute;
+    content: '';
+    inset-block: 0;
+    inset-inline: 0;
+  }
+
+  & .vsc-RadioIcon {
+    background-color: var(--vs-Radio-icon-background-color);
+    border-color: var(--vs-Radio-icon-border-color);
+    border-style: var(--vs-Radio-icon-border-style);
+    border-width: var(--vs-Radio-icon-border-width);
+    border-radius: var(--vs-Radio-icon-radius);
+    outline: var(--vs-Radio-icon-outline-width)
+      var(--vs-Radio-icon-outline-style) var(--vs-Radio-icon-outline-color);
+    outline-offset: var(--vs-Radio-icon-outline-offset);
+    opacity: var(--vs-Radio-icon-opacity);
+
+    display: flex;
+    inline-size: var(--vs-Radio-icon-size);
+    block-size: var(--vs-Radio-icon-size);
+
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    margin-block: calc((1lh - var(--vs-Radio-icon-size)) / 2);
+
+    /* TODO token */
+    margin-inline: 2px;
+  }
+
+  & svg {
+    fill: var(--vs-Radio-icon-check-color);
+    stroke: none;
+
+    display: none;
+    inline-size: var(--vs-Radio-icon-check-size);
+    block-size: var(--vs-Radio-icon-check-size);
+  }
+
+  &:has(input:checked) svg {
+    display: block;
+  }
+}
+
+.vsc-RadioItem {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-RadioItem-hint-gap-from-label);
+
+  & .vsc-RadioItemHint {
+    font-size: var(--vs-RadioItem-hint-font-size);
+    font-weight: var(--vs-RadioItem-hint-font-weight);
+    letter-spacing: var(--vs-RadioItem-hint-letter-spacing);
+    line-height: var(--vs-RadioItem-hint-line-height);
+
+    color: var(--vs-RadioItem-hint-color);
+
+    margin-inline-start: var(--vs-RadioItem-hint-offset);
+  }
+}
+
+.vsc-RadioGroupField {
+  & .vsc-FieldLabel {
+    margin-block-start: var(--vs-RadioGroupField-label-margin-top, 0);
+  }
+
+  & .vsc-RadioItemList {
+    display: flex;
+
+    flex-direction: column;
+    gap: var(--vs-RadioGroupField-item-to-item-gap);
+  }
+
+  &[data-orientation='horizontal'] .vsc-RadioItemList {
+    flex-direction: row;
+  }
+
+  &[data-orientation='vertical'] .vsc-RadioItemList {
+    flex-direction: column;
+  }
+}

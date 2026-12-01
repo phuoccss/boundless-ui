@@ -1,0 +1,33 @@
+.vsc-DateField {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-DateField-sibling-gap);
+}
+
+.vsc-DateInput {
+  color: var(--vs-DateInput-text-color);
+  background-color: var(--vs-DateInput-background-color);
+  border-color: var(--vs-DateInput-border-color);
+  border-style: var(--vs-DateInput-border-style);
+  border-width: var(--vs-DateInput-border-width);
+  border-radius: var(--vs-DateInput-radius);
+  box-shadow: var(--vs-DateInput-box-shadow, none);
+
+  display: flex;
+  min-block-size: var(--vs-DateInput-min-height);
+
+  align-items: center;
+
+  padding-inline: var(--vs-DateInput-padding-inline);
+}
+
+.vsc-DateSegment {
+  border-radius: var(--vs-DateSegment-radius);
+
+  padding-inline: var(--vs-DateSegment-padding-inline);
+
+  &[data-type='literal'] {
+    padding-inline: var(--vs-DateSegment-literal-padding-inline);
+  }
+}

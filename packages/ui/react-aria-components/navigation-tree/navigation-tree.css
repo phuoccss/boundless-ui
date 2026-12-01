@@ -1,0 +1,51 @@
+.vsc-NavigationTree {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-NavigationTree-sibling-gap);
+}
+
+.vsc-NavigationTreeHeader {
+  font-size: var(--vs-NavigationTreeHeader-font-size);
+  font-weight: var(--vs-NavigationTreeHeader-font-weight);
+  letter-spacing: var(--vs-NavigationTreeHeader-letter-spacing);
+  line-height: var(--vs-NavigationTreeHeader-line-height);
+
+  color: var(--vs-NavigationTreeHeader-text-color);
+
+  padding: var(--vs-NavigationTreeHeader-padding);
+}
+
+.vsc-NavigationTreeSection {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-NavigationTreeSection-sibling-gap);
+}
+
+.vsc-NavigationTreeItem {
+  --_level: attr(data-level type(<number>), 0);
+
+  font-size: var(--vs-NavigationTreeItem-font-size);
+  font-weight: var(--vs-NavigationTreeItem-font-weight);
+  letter-spacing: var(--vs-NavigationTreeItem-letter-spacing);
+  line-height: var(--vs-NavigationTreeItem-line-height);
+
+  color: var(--vs-NavigationTreeItem-text-color);
+  background-color: var(--vs-NavigationTreeItem-background-color);
+  border-radius: var(--vs-NavigationTreeItem-radius);
+
+  display: flex;
+  min-block-size: var(--vs-NavigationTreeItem-min-height);
+
+  align-items: center;
+
+  padding-block: var(--vs-NavigationTreeItem-padding-block);
+  padding-inline: calc(
+      var(--vs-NavigationTreeItem-padding-inline-start) +
+        var(--vs-NavigationTreeItem-level-indent) * var(--_level)
+    )
+    var(--vs-NavigationTreeItem-padding-inline-end);
+
+  cursor: var(--cursor);
+}

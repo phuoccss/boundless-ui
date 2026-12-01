@@ -1,0 +1,167 @@
+@layer segmented-button-base {
+  .vsc-SegmentedButton {
+    position: relative;
+
+    font-size: var(--vs-SegmentedButton-font-size);
+    font-weight: var(--vs-SegmentedButton-font-weight);
+    letter-spacing: var(--vs-SegmentedButton-letter-spacing);
+    line-height: var(--vs-SegmentedButton-line-height);
+    text-decoration: none;
+
+    color: var(--vs-SegmentedButton-text-color);
+    background-color: var(--vs-SegmentedButton-background-color);
+    border-color: var(--vs-SegmentedButton-border-color);
+    border-style: var(--vs-SegmentedButton-border-style);
+    border-width: var(--vs-SegmentedButton-border-width);
+    border-radius: var(--vs-SegmentedButton-radius);
+    outline-width: var(--vs-SegmentedButton-outline-width, revert-layer);
+    outline-style: var(--vs-SegmentedButton-outline-style, revert-layer);
+    outline-color: var(--vs-SegmentedButton-outline-color, revert-layer);
+    outline-offset: var(--vs-SegmentedButton-outline-offset, revert-layer);
+    box-shadow: var(--vs-SegmentedButton-box-shadow);
+    opacity: var(--vs-SegmentedButton-opacity);
+
+    display: inline-flex;
+    block-size: var(--vs-SegmentedButton-height);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--vs-SegmentedButton-padding-top, 0)
+      var(--vs-SegmentedButton-edge-text-gap, 0)
+      var(--vs-SegmentedButton-padding-bottom, 0)
+      var(--vs-SegmentedButton-edge-text-gap, 0);
+
+    appearance: none;
+    cursor: var(--cursor);
+    user-select: none;
+
+    scale: var(--vs-SegmentedButton-scale);
+    translate: var(--vs-SegmentedButton-translate-x, 0)
+      var(--vs-SegmentedButton-translate-y, 0);
+
+    transition: var(--vs-SegmentedButton-transition);
+
+    &:has([data-slot='content-before']) {
+      padding-inline-start: 0;
+    }
+
+    &:has([data-slot='content-after']) {
+      padding-inline-end: 0;
+    }
+
+    &:has([data-slot='icon-before']) {
+      padding-inline-start: var(--vs-SegmentedButton-edge-icon-gap);
+    }
+
+    &:has([data-slot='icon-after']) {
+      padding-inline-end: var(--vs-SegmentedButton-edge-icon-gap);
+    }
+
+    & .vsc-SegmentedButtonContent {
+      position: relative;
+
+      display: inline-grid;
+
+      grid-template-areas: 'content-before icon-before label icon-after content-after';
+      grid-template-columns: auto auto 1fr auto auto;
+      gap: 0;
+      align-items: center;
+
+      & > [data-slot='content-before'] {
+        grid-area: content-before;
+      }
+
+      & > [data-slot='icon-before'] {
+        --ovr-Icon-color: var(--vs-SegmentedButton-icon-color);
+        --ovr-Icon-size: var(--vs-SegmentedButton-icon-size);
+
+        grid-area: icon-before;
+      }
+
+      & > .vsc-SegmentedButtonLabel {
+        grid-area: label;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      & > [data-slot='icon-before'] ~ .vsc-SegmentedButtonLabel {
+        margin-inline-start: var(--vs-SegmentedButton-label-icon-gap);
+      }
+
+      & > [data-slot='icon-after'] {
+        --ovr-Icon-color: var(--vs-SegmentedButton-icon-color);
+        --ovr-Icon-size: var(--vs-SegmentedButton-icon-size);
+
+        grid-area: icon-after;
+
+        margin-inline-start: var(--vs-SegmentedButton-label-icon-gap);
+      }
+
+      & > [data-slot='content-after'] {
+        grid-area: content-after;
+      }
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+
+    & .vsc-SelectionIndicator {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+
+      background-color: var(
+        --vs-SegmentedButton-selection-indicator-background-color
+      );
+      border-radius: inherit;
+      box-shadow: var(--vs-SegmentedButton-selection-indicator-box-shadow);
+
+      transition: var(--vs-SegmentedButton-selection-indicator-transition);
+    }
+
+    @media (forced-colors: active) {
+      & .vsc-SegmentedButtonContent {
+        forced-color-adjust: none;
+      }
+    }
+  }
+}
+
+.vsc-IconSegmentedButton {
+  inline-size: var(--vs-SegmentedButton-height);
+  block-size: var(--vs-SegmentedButton-height);
+
+  flex-shrink: 0;
+
+  padding: 0;
+}
+
+.vsc-SegmentedButtonGroup {
+  background-color: var(--vs-SegmentedButtonGroup-background-color);
+  border-color: var(--vs-SegmentedButtonGroup-border-color);
+  border-style: var(--vs-SegmentedButtonGroup-border-style);
+  border-width: var(--vs-SegmentedButtonGroup-border-width);
+  border-radius: var(--vs-SegmentedButtonGroup-radius);
+
+  display: inline-flex;
+  isolation: isolate;
+  block-size: 100%;
+
+  padding: var(--vs-SegmentedButtonGroup-padding-top, 0)
+    var(--vs-SegmentedButtonGroup-padding-right, 0)
+    var(--vs-SegmentedButtonGroup-padding-bottom, 0)
+    var(--vs-SegmentedButtonGroup-padding-left, 0);
+
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+
+  & .vsc-SegmentedButton {
+    scale: 1;
+    translate: 0 0;
+  }
+}

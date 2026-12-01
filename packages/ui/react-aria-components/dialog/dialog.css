@@ -1,0 +1,106 @@
+.vsc-DialogContainer {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+
+  background-color: var(--vs-DialogContainer-backdrop-background-color);
+  opacity: 1;
+
+  display: grid;
+  isolation: isolate;
+  inline-size: 100vw;
+  block-size: var(--visual-viewport-height);
+
+  &[data-animate] {
+    transition: var(--vs-DialogContainer-backdrop-transition);
+  }
+
+  &[data-animate][data-entering],
+  &[data-animate][data-exiting] {
+    opacity: 0;
+  }
+}
+
+.vsc-Dialog {
+  position: relative;
+
+  background-color: var(--vs-Dialog-background-color);
+  border-color: var(--vs-Dialog-border-color);
+  border-style: var(--vs-Dialog-border-style);
+  border-width: var(--vs-Dialog-border-width);
+  border-radius: var(--vs-Dialog-radius);
+  outline: var(--vs-Dialog-outline-width) var(--vs-Dialog-outline-style)
+    var(--vs-Dialog-outline-color);
+  outline-offset: var(--vs-Dialog-outline-offset);
+  box-shadow: var(--vs-Dialog-box-shadow);
+  backdrop-filter: var(--vs-Dialog-backdrop-filter, none);
+
+  display: flex;
+  inline-size: var(--vs-Dialog-width);
+  max-inline-size: calc(
+    100vw - var(--vs-Dialog-margin-left, 0px) -
+      var(--vs-Dialog-margin-right, 0px)
+  );
+  max-block-size: calc(
+    var(--visual-viewport-height) - var(--vs-Dialog-margin-top, 0px) -
+      var(--vs-Dialog-margin-bottom, 0px)
+  );
+
+  flex-direction: column;
+  place-self: center;
+
+  /* clip-path also clips the outline and box-shadow */
+  clip-path: var(--vs-Dialog-clip-path, none);
+
+  scale: 1;
+
+  &[data-size='full'] {
+    inline-size: 100vw;
+    block-size: var(--visual-viewport-height);
+  }
+
+  &[data-size='fill'] {
+    border-radius: 0;
+
+    inline-size: 100vw;
+    max-inline-size: 100vw;
+    block-size: var(--visual-viewport-height);
+    max-block-size: var(--visual-viewport-height);
+  }
+
+  &[data-animate] {
+    transition: var(--vs-Dialog-transition);
+  }
+
+  &[data-animate][data-entering],
+  &[data-animate][data-exiting] {
+    scale: var(--vs-Dialog-entering-scale);
+  }
+
+  & [role*='dialog'] {
+    outline: none;
+
+    /* display: flex;
+    flex-direction: column; */
+    flex: 1 1 0%;
+
+    overflow: auto;
+  }
+
+  /* & .vsc-Scroller {
+    flex: 1 1 auto;
+  } */
+}
+
+.vsc-DialogDismissButton {
+  position: absolute;
+  inset-block-start: var(--vs-DialogDismissButton-top);
+  inset-inline-end: var(--vs-DialogDismissButton-right);
+}
+
+.vsc-DialogTitle {
+  font-size: var(--vs-DialogTitle-font-size);
+  font-weight: var(--vs-DialogTitle-font-weight);
+  letter-spacing: var(--vs-DialogTitle-letter-spacing);
+  line-height: var(--vs-DialogTitle-line-height);
+}

@@ -1,0 +1,91 @@
+.vsc-Ring {
+  --_fill-unit: var(--_length) / 100 * 1px;
+  --_size: var(--ovr-Ring-size);
+  --_track-border-color: var(--ovr-Ring-track-border-color);
+  --_track-border-width: var(--ovr-Ring-track-border-width);
+  --_track-width: var(--ovr-Ring-track-width);
+
+  fill: none;
+
+  display: inline-block;
+  isolation: isolate;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+
+  &[data-shape='circle'] {
+    --_gap: 0; /* 100 - length */
+    --_length: 100;
+    --_rotation: -90deg;
+  }
+
+  &[data-shape='arc'] {
+    --_gap: 20; /* 100 - length */
+    --_length: 80;
+    --_rotation: calc(90deg + var(--_gap) * 1.8deg);
+  }
+
+  /* &:has(.vsc-RingFill:only-child) {
+    stroke-linecap: round;
+  } */
+
+  & circle {
+    cx: 50%;
+    cy: 50%;
+  }
+
+  & .vsc-RingTrack {
+    stroke: var(--ovr-Ring-track-color);
+    stroke-width: var(--_track-width);
+    stroke-linecap: inherit;
+    stroke-dasharray: calc(var(--_length) * 1px) calc(var(--_gap) * 1px);
+
+    transform-origin: center;
+    rotate: var(--_rotation);
+
+    r: calc(50% - var(--_track-width) / 2);
+  }
+
+  & .vsc-RingFill {
+    stroke: var(--ovr-RingFill-color, var(--ovr-Ring-fill-color));
+    stroke-width: var(--_track-width);
+    stroke-linecap: inherit;
+    stroke-dasharray: calc(
+        var(--ovr-RingFill-percentage, var(--ovr-Ring-fill-percentage, 0)) *
+          var(--_fill-unit)
+      )
+      100px;
+    stroke-dashoffset: calc(
+      -1 * var(--ovr-RingFill-start, 0) * var(--_fill-unit)
+    );
+
+    transform-origin: center;
+    rotate: var(--_rotation);
+
+    transition: var(--ovr-Ring-fill-transition);
+    animation: var(--ovr-Ring-fill-animation);
+    animation-iteration-count: infinite;
+
+    r: calc(50% - var(--_track-width) / 2);
+  }
+
+  & .vsc-RingFillRotation {
+    transform-origin: center;
+
+    animation: var(--ovr-Ring-fill-rotation-animation);
+    animation-iteration-count: infinite;
+  }
+
+  & .vsc-RingTrackBorderInner {
+    stroke: var(--_track-border-color);
+    stroke-width: var(--_track-border-width);
+
+    r: calc(50% - var(--_track-width) - var(--_track-border-width) / 2);
+  }
+
+  & .vsc-RingTrackBorderOuter {
+    stroke: var(--_track-border-color);
+    stroke-width: var(--_track-border-width);
+
+    r: calc(50% - var(--_track-border-width) / 2);
+  }
+}

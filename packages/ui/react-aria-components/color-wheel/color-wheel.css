@@ -1,0 +1,17 @@
+.vsc-ColorWheel {
+  position: relative;
+
+  inline-size: var(--vs-ColorWheel-size);
+  block-size: var(--vs-ColorWheel-size);
+
+  touch-action: none;
+}
+
+.vsc-ColorWheelTrack {
+  /* Hue spectrum. Themes replace it with --vs-ColorWheelTrack-background-image. */
+  background-image: var(--vs-ColorWheelTrack-background-image);
+  border-radius: var(--vs-ColorWheelTrack-radius);
+
+  inline-size: 100%;
+  block-size: 100%;
+}

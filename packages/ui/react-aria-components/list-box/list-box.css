@@ -1,0 +1,175 @@
+.vsc-ListBoxPopoverContent {
+  inline-size: var(--trigger-width);
+
+  &[data-check-icon-position='start'] .vsc-ListBoxItemCheckIcon {
+    display: flex;
+
+    grid-area: check-icon-start;
+
+    margin-inline-end: var(--vs-ListBoxItem-check-icon-gap-from-content);
+  }
+
+  &[data-check-icon-position='end'] .vsc-ListBoxItemCheckIcon {
+    display: flex;
+
+    grid-area: check-icon-end;
+
+    margin-inline-start: var(--vs-ListBoxItem-check-icon-gap-from-content);
+  }
+}
+
+.vsc-ListBox {
+  outline: none;
+
+  padding: var(--vs-ListBox-padding-top, 0) var(--vs-ListBox-padding-right, 0)
+    var(--vs-ListBox-padding-bottom, 0) var(--vs-ListBox-padding-left, 0);
+
+  overflow: auto;
+
+  & .vsc-ListBoxSectionLabel + .vsc-ListBoxItem {
+    margin-block-start: var(--vs-ListBox-section-label-to-item-gap);
+  }
+
+  & .vsc-ListBoxItem + .vsc-ListBoxItem {
+    margin-block-start: var(--vs-ListBoxItem-to-item-gap);
+  }
+
+  & .vsc-ListBoxItem + .vsc-Separator,
+  & .vsc-Separator + .vsc-ListBoxItem {
+    margin-block-start: var(--vs-ListBoxItem-to-separator-gap);
+  }
+
+  & .vsc-ListBoxSection + .vsc-ListBoxSection {
+    margin-block-start: var(--vs-ListBox-section-to-section-gap);
+  }
+
+  & .vsc-ListBoxSection + .vsc-Separator,
+  & .vsc-Separator + .vsc-ListBoxSection {
+    margin-block-start: var(--vs-ListBox-section-to-separator-gap);
+  }
+
+  & .vsc-ListBoxSectionLabel {
+    font-size: var(--vs-ListBox-section-label-font-size);
+    font-weight: var(--vs-ListBox-section-label-font-weight);
+    letter-spacing: var(--vs-ListBox-section-label-letter-spacing);
+    line-height: var(--vs-ListBox-section-label-line-height);
+
+    color: var(--vs-ListBox-section-label-color);
+
+    padding: var(--vs-ListBox-section-label-padding-top, 0)
+      var(--vs-ListBox-section-label-padding-right, 0)
+      var(--vs-ListBox-section-label-padding-bottom, 0)
+      var(--vs-ListBox-section-label-padding-left, 0);
+  }
+}
+
+.vsc-ListBoxItem {
+  font-size: var(--vs-ListBoxItem-label-font-size);
+  font-weight: var(--vs-ListBoxItem-label-font-weight);
+  letter-spacing: var(--vs-ListBoxItem-label-letter-spacing);
+  line-height: var(--vs-ListBoxItem-label-line-height);
+  text-decoration: none;
+
+  background-color: var(--vs-ListBoxItem-background-color);
+  border-radius: var(--vs-ListBoxItem-radius);
+  outline-width: var(--vs-ListBoxItem-outline-width, revert-layer);
+  outline-style: var(--vs-ListBoxItem-outline-style, revert-layer);
+  outline-color: var(--vs-ListBoxItem-outline-color, revert-layer);
+  outline-offset: var(--vs-ListBoxItem-outline-offset, revert-layer);
+
+  display: grid;
+  min-block-size: var(--vs-ListBoxItem-min-height);
+
+  grid-template-areas:
+    'check-icon-start content-before icon-before label check-icon-end'
+    '. content-before . description .';
+  grid-template-rows: 1fr auto;
+  grid-template-columns: auto auto auto 1fr auto;
+  gap: 0;
+  align-content: center;
+
+  padding: var(--vs-ListBoxItem-padding-top, 0)
+    var(--vs-ListBoxItem-padding-right, 0)
+    var(--vs-ListBoxItem-padding-bottom, 0)
+    var(--vs-ListBoxItem-padding-left, 0);
+
+  cursor: var(--cursor);
+
+  &[href] {
+    cursor: pointer;
+  }
+
+  .vsc-ListBoxItemGroup & {
+    padding-inline-start: calc(
+      var(--vs-ListBoxItem-padding-left, 0px) +
+        var(--vs-ListBoxItem-group-offset, 0px)
+    );
+  }
+
+  &:has(> [data-slot='content-before']) {
+    padding-inline-start: 0;
+  }
+
+  & > [data-slot='content-before'] {
+    min-block-size: 0;
+
+    grid-area: content-before;
+  }
+
+  & > [data-slot='icon-before'] {
+    --ovr-Icon-color: var(--vs-ListBoxItem-icon-color);
+    --ovr-Icon-size: var(--vs-ListBoxItem-icon-size);
+
+    grid-area: icon-before;
+
+    margin-block: calc((1lh - var(--vs-ListBoxItem-icon-size)) / 2);
+    margin-inline-end: var(--vs-ListBoxItem-icon-gap-from-label);
+  }
+
+  & > [slot='label'] {
+    color: var(--vs-ListBoxItem-label-color);
+
+    min-inline-size: 0;
+
+    grid-area: label;
+  }
+
+  & > [slot='description'] {
+    font-size: var(--vs-ListBoxItem-description-font-size);
+    font-weight: var(--vs-ListBoxItem-description-font-weight);
+    letter-spacing: var(--vs-ListBoxItem-description-letter-spacing);
+    line-height: var(--vs-ListBoxItem-description-line-height);
+
+    color: var(--vs-ListBoxItem-description-color);
+
+    min-inline-size: 0;
+
+    grid-area: description;
+
+    margin-block-start: var(--vs-ListBoxItem-description-gap-from-label);
+  }
+
+  /* ? align label and description with when at least 1 list box item has leading icon */
+  .vsc-ListBox:has(.vsc-ListBoxItem > [data-slot='icon-before'])
+    &:not(:has(> [data-slot='icon-before']))
+    :is([slot='label'], [slot='description']) {
+    margin-inline-start: calc(
+      var(--vs-ListBoxItem-icon-size) +
+        var(--vs-ListBoxItem-icon-gap-from-label)
+    );
+  }
+
+  & .vsc-ListBoxItemCheckIcon {
+    display: none;
+    inline-size: var(--vs-ListBoxItem-check-icon-size);
+
+    margin-block: calc((1lh - var(--vs-ListBoxItem-check-icon-size)) / 2);
+
+    & svg {
+      color: var(--vs-ListBoxItem-check-icon-color);
+
+      inline-size: var(--vs-ListBoxItem-check-icon-size);
+      block-size: var(--vs-ListBoxItem-check-icon-size);
+    }
+  }
+}

@@ -1,0 +1,148 @@
+@layer toggle-button-base {
+  .vsc-ToggleButton {
+    --_height: var(--ovr-ToggleButton-height, var(--vs-ToggleButton-height));
+
+    position: relative;
+
+    font-size: var(--vs-ToggleButton-font-size);
+    font-weight: var(--vs-ToggleButton-font-weight);
+    letter-spacing: var(--vs-ToggleButton-letter-spacing);
+    line-height: var(--vs-ToggleButton-line-height);
+    text-decoration: none;
+
+    color: var(--vs-ToggleButton-text-color);
+    background-color: var(--vs-ToggleButton-background-color);
+    border-color: var(--vs-ToggleButton-border-color);
+    border-style: var(--vs-ToggleButton-border-style);
+    border-width: var(--vs-ToggleButton-border-width);
+    border-radius: var(--vs-ToggleButton-radius);
+    outline-width: var(--vs-ToggleButton-outline-width, revert-layer);
+    outline-style: var(--vs-ToggleButton-outline-style, revert-layer);
+    outline-color: var(--vs-ToggleButton-outline-color, revert-layer);
+    outline-offset: var(--vs-ToggleButton-outline-offset, revert-layer);
+    box-shadow: var(--vs-ToggleButton-box-shadow);
+    opacity: var(--vs-ToggleButton-opacity);
+
+    display: inline-flex;
+    block-size: var(--_height);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--vs-ToggleButton-padding-top, 0)
+      var(--vs-ToggleButton-edge-text-gap, 0)
+      var(--vs-ToggleButton-padding-bottom, 0)
+      var(--vs-ToggleButton-edge-text-gap, 0);
+
+    appearance: none;
+    cursor: var(--cursor);
+    user-select: none;
+
+    transform: var(--vs-ToggleButton-transform, none);
+    scale: var(--vs-ToggleButton-scale);
+    translate: var(--vs-ToggleButton-translate-x, 0)
+      var(--vs-ToggleButton-translate-y, 0);
+
+    transition: var(--vs-ToggleButton-transition);
+
+    &:has([data-slot='content-before']) {
+      padding-inline-start: 0;
+    }
+
+    &:has([data-slot='content-after']) {
+      padding-inline-end: 0;
+    }
+
+    &:has([data-slot='icon-before']) {
+      padding-inline-start: var(--vs-ToggleButton-edge-icon-gap);
+    }
+
+    &:has([data-slot='icon-after']) {
+      padding-inline-end: var(--vs-ToggleButton-edge-icon-gap);
+    }
+
+    & .vsc-ToggleButtonContent {
+      position: relative;
+
+      display: inline-grid;
+
+      grid-template-areas: 'content-before icon-before label icon-after content-after';
+      grid-template-columns: auto auto 1fr auto auto;
+      gap: 0;
+      align-items: center;
+
+      & > [data-slot='content-before'] {
+        grid-area: content-before;
+      }
+
+      & > [data-slot='icon-before'] {
+        --ovr-Icon-color: var(--vs-ToggleButton-icon-color);
+        --ovr-Icon-size: var(--vs-ToggleButton-icon-size);
+
+        grid-area: icon-before;
+      }
+
+      & > .vsc-ToggleButtonLabel {
+        grid-area: label;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        white-space: nowrap;
+      }
+
+      & > [data-slot='icon-before'] ~ .vsc-ToggleButtonLabel {
+        margin-inline-start: var(--vs-ToggleButton-label-icon-gap);
+      }
+
+      & > [data-slot='icon-after'] {
+        --ovr-Icon-color: var(--vs-ToggleButton-icon-color);
+        --ovr-Icon-size: var(--vs-ToggleButton-icon-size);
+
+        grid-area: icon-after;
+
+        margin-inline-start: var(--vs-ToggleButton-label-icon-gap);
+      }
+
+      & > [data-slot='content-after'] {
+        grid-area: content-after;
+      }
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      & .vsc-ToggleButtonContent {
+        forced-color-adjust: none;
+      }
+    }
+  }
+}
+
+.vsc-IconToggleButton {
+  inline-size: var(--_height);
+  block-size: var(--_height);
+
+  flex-shrink: 0;
+
+  padding: 0;
+}
+
+.vsc-ToggleButtonGroup {
+  display: inline-flex;
+  isolation: isolate;
+  block-size: 100%;
+
+  gap: var(--vs-ToggleButtonGroup-sibling-gap);
+
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+
+  & .vsc-ToggleButton {
+    scale: 1;
+    translate: 0 0;
+  }
+}

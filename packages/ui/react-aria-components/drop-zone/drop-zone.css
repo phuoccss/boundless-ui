@@ -1,0 +1,21 @@
+.vsc-DropZone {
+  font-size: var(--vs-DropZone-font-size);
+  font-weight: var(--vs-DropZone-font-weight);
+  letter-spacing: var(--vs-DropZone-letter-spacing);
+  line-height: var(--vs-DropZone-line-height);
+
+  color: var(--vs-DropZone-text-color);
+  background-color: var(--vs-DropZone-background-color);
+  border-color: var(--vs-DropZone-border-color);
+  border-style: var(--vs-DropZone-border-style);
+  border-width: var(--vs-DropZone-border-width);
+  border-radius: var(--vs-DropZone-radius);
+
+  display: flex;
+  min-block-size: var(--vs-DropZone-min-height);
+
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--vs-DropZone-padding);
+}

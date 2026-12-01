@@ -1,0 +1,8 @@
+.vsc-RangeCalendar {
+  display: flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  flex-direction: column;
+  gap: var(--vs-RangeCalendar-sibling-gap);
+}

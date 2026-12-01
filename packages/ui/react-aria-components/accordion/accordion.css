@@ -1,0 +1,116 @@
+.vsc-Accordion {
+  display: flex;
+
+  flex-direction: column;
+  gap: var(--vs-Accordion-sibling-gap);
+
+  & .vsc-AccordionItem {
+    border-color: var(--vs-Accordion-border-color);
+    border-style: var(--vs-Accordion-border-style);
+  }
+
+  &[data-variant='line'] {
+    & .vsc-AccordionItem + .vsc-AccordionItem {
+      border-block-start-width: var(--vs-Accordion-border-width);
+    }
+
+    & .vsc-AccordionItemHeader {
+      border-radius: var(--vs-Accordion-radius);
+    }
+  }
+
+  &[data-variant='outline'] {
+    & .vsc-AccordionItem {
+      border-width: var(--vs-Accordion-border-width)
+        var(--vs-Accordion-border-width) 0;
+    }
+
+    & .vsc-AccordionItem:first-child,
+    & .vsc-AccordionItem:first-child .vsc-AccordionItemHeader {
+      border-radius: var(--vs-Accordion-radius) var(--vs-Accordion-radius) 0 0;
+    }
+
+    & .vsc-AccordionItem:last-child {
+      border-block-end-width: var(--vs-Accordion-border-width);
+    }
+
+    & .vsc-AccordionItem:last-child,
+    & .vsc-AccordionItem:last-child .vsc-AccordionItemHeader {
+      border-radius: 0 0 var(--vs-Accordion-radius) var(--vs-Accordion-radius);
+    }
+  }
+
+  &[data-variant='fill'] {
+    & .vsc-AccordionItemHeader {
+      border-radius: var(--vs-Accordion-radius);
+    }
+  }
+}
+
+.vsc-AccordionItem {
+  display: flex;
+
+  flex-direction: column;
+
+  /* disclosure panel */
+  & > [role='group'] {
+    block-size: var(--disclosure-panel-height);
+
+    interpolate-size: numeric-only;
+    transition: var(--vs-AccordionItem-panel-transition);
+
+    overflow: clip;
+  }
+}
+
+.vsc-AccordionItemHeader {
+  position: relative;
+
+  color: var(--vs-AccordionItemHeader-color);
+  background-color: var(--vs-AccordionItemHeader-background-color);
+  opacity: var(--vs-AccordionItemHeader-opacity);
+
+  display: flex;
+  min-block-size: var(--vs-AccordionItemHeader-min-height);
+
+  gap: var(--vs-AccordionItemHeader-label-icon-gap);
+
+  padding: var(--vs-AccordionItemHeader-padding-top, 0)
+    var(--vs-AccordionItemHeader-padding-right, 0)
+    var(--vs-AccordionItemHeader-padding-bottom, 0)
+    var(--vs-AccordionItemHeader-padding-left, 0);
+  margin: 0 var(--vs-AccordionItemHeader-margin-right, 0) 0
+    var(--vs-AccordionItemHeader-margin-left, 0);
+
+  cursor: var(--cursor);
+
+  & > .vsc-AccordionItemHeaderLabel {
+    text-align: start;
+
+    flex: 1 1 auto;
+  }
+
+  & > .vsc-Icon {
+    --ovr-Icon-color: var(--vs-AccordionItemHeader-icon-color);
+    --ovr-Icon-size: var(--vs-AccordionItemHeader-icon-size);
+
+    margin-block: calc((1lh - var(--vs-AccordionItemHeader-icon-size)) / 2);
+  }
+
+  & > .vsc-AccordionItemHeaderExpandIcon {
+    align-self: center;
+
+    transition: var(--vs-AccordionItemHeader-expand-icon-transition);
+  }
+
+  .vsc-AccordionItem[data-expanded] & > .vsc-AccordionItemHeaderExpandIcon {
+    rotate: var(--vs-AccordionItemHeader-expand-icon-rotate);
+  }
+}
+
+.vsc-AccordionItemContent {
+  padding: var(--vs-AccordionItemContent-padding-top, 0)
+    var(--vs-AccordionItemContent-padding-right, 0)
+    var(--vs-AccordionItemContent-padding-bottom, 0)
+    var(--vs-AccordionItemContent-padding-left, 0);
+}

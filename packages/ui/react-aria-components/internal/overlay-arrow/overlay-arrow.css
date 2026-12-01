@@ -1,0 +1,50 @@
+.vsc-OverlayArrow {
+  --_border-width: var(--ovr-OverlayArrow-border-width);
+
+  display: block;
+  inline-size: 12px;
+  block-size: 6px;
+
+  overflow: clip;
+
+  &[data-placement='top'] {
+    rotate: 180deg;
+    translate: -12px;
+  }
+
+  &[data-placement='bottom'] {
+    rotate: 0deg;
+  }
+
+  &[data-placement='left'] {
+    rotate: 90deg;
+    translate: -6px -3px;
+  }
+
+  &[data-placement='right'] {
+    rotate: 270deg;
+    translate: 6px -3px;
+  }
+
+  &::before {
+    position: absolute;
+    content: '';
+    /* stylelint-disable-next-line property-layout-mappings */
+    bottom: 0;
+    /* stylelint-disable-next-line property-layout-mappings */
+    left: 50%;
+
+    background-color: var(--ovr-OverlayArrow-fill);
+    border: var(--ovr-OverlayArrow-border-width)
+      var(--ovr-OverlayArrow-border-style) var(--ovr-OverlayArrow-border-color);
+    backdrop-filter: blur(var(--ovr-OverlayArrow-blur));
+
+    box-sizing: border-box;
+    display: block;
+    inline-size: hypot(6px, 6px);
+    block-size: hypot(6px, 6px);
+
+    rotate: 45deg;
+    translate: -50% 50%;
+  }
+}

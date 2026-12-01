@@ -1,0 +1,43 @@
+.vsc-UnstyledLink {
+  text-decoration: none;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+.vsc-Link {
+  position: relative;
+
+  color: var(--vs-Link-color);
+  outline-width: var(--vs-Link-outline-width, revert-layer);
+  outline-style: var(--vs-Link-outline-style, revert-layer);
+  outline-color: var(--vs-Link-outline-color, revert-layer);
+  outline-offset: var(--vs-Link-outline-offset, revert-layer);
+  text-shadow: var(--vs-Link-text-shadow, inherit);
+  opacity: var(--vs-Link-opacity);
+
+  appearance: none;
+  cursor: pointer;
+
+  text-decoration-color: var(--vs-Link-decoration-line-color);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--vs-Link-decoration-line-thickness);
+  text-underline-offset: var(--vs-Link-underline-offset);
+
+  &[data-variant='current'] {
+    color: currentColor;
+  }
+
+  &[data-with-anchor][href^='#']::before {
+    position: absolute;
+    content: '#';
+
+    color: var(--vs-Link-anchor-color, inherit);
+    opacity: var(--vs-Link-anchor-opacity);
+
+    translate: calc(
+      -1 * var(--direction) * (100% + var(--vs-Link-anchor-gap-from-content))
+    );
+  }
+}

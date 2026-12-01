@@ -1,0 +1,52 @@
+.vsc-Calendar {
+  display: flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  flex-direction: column;
+  gap: var(--vs-Calendar-sibling-gap);
+}
+
+.vsc-CalendarHeading {
+  font-size: var(--vs-CalendarHeading-font-size);
+  font-weight: var(--vs-CalendarHeading-font-weight);
+  letter-spacing: var(--vs-CalendarHeading-letter-spacing);
+  line-height: var(--vs-CalendarHeading-line-height);
+  text-align: center;
+
+  color: var(--vs-CalendarHeading-text-color);
+}
+
+.vsc-CalendarGrid {
+  inline-size: 100%;
+
+  border-collapse: collapse;
+}
+
+.vsc-CalendarHeaderCell {
+  font-size: var(--vs-CalendarHeaderCell-font-size);
+  font-weight: var(--vs-CalendarHeaderCell-font-weight);
+  letter-spacing: var(--vs-CalendarHeaderCell-letter-spacing);
+  line-height: var(--vs-CalendarHeaderCell-line-height);
+  text-align: center;
+
+  color: var(--vs-CalendarHeaderCell-text-color);
+
+  padding: var(--vs-CalendarHeaderCell-padding);
+}
+
+.vsc-CalendarCell {
+  font-size: var(--vs-CalendarCell-font-size);
+  font-weight: var(--vs-CalendarCell-font-weight);
+  letter-spacing: var(--vs-CalendarCell-letter-spacing);
+  line-height: var(--vs-CalendarCell-line-height);
+  text-align: center;
+
+  color: var(--vs-CalendarCell-text-color);
+  border-radius: var(--vs-CalendarCell-radius);
+
+  inline-size: var(--vs-CalendarCell-size);
+  block-size: var(--vs-CalendarCell-size);
+
+  cursor: var(--cursor);
+}

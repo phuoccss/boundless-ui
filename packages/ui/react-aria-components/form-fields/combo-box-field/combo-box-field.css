@@ -1,0 +1,23 @@
+.vsc-ComboBoxField {
+  & .vsc-ComboBoxControls {
+    display: flex;
+
+    gap: var(--vs-ComboBoxField-clear-button-gap-from-expand-button);
+
+    margin-inline: var(--vs-ComboBoxField-controls-margin-left, 0)
+      var(--vs-ComboBoxField-controls-margin-right, 0);
+  }
+
+  & .vsc-ComboBoxClearButton {
+    /* intentionally empty */
+  }
+
+  & .vsc-ComboBoxExpandButton {
+    /* intentionally empty */
+  }
+}
+
+/* TODO: override popover position */
+.vsc-Popover[data-trigger='ComboBox'] {
+  inset-inline-start: var(--trigger-left) !important;
+}

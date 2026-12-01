@@ -1,0 +1,53 @@
+.vsc-Breadcrumbs {
+  /* align-items: center; */
+  display: flex;
+
+  gap: var(--vs-Breadcrumbs-sibling-gap);
+
+  & > * {
+    display: contents;
+  }
+}
+
+.vsc-Breadcrumb {
+  font-size: var(--vs-Breadcrumb-font-size);
+  font-weight: var(--vs-Breadcrumb-font-weight);
+  letter-spacing: var(--vs-Breadcrumb-letter-spacing);
+  line-height: var(--vs-Breadcrumb-line-height);
+
+  color: var(--vs-Breadcrumb-color);
+  border-radius: var(--vs-Breadcrumb-radius);
+
+  display: inline-flex;
+  min-inline-size: 1lh;
+
+  gap: var(--vs-Breadcrumb-icon-gap-from-label);
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--vs-Breadcrumb-padding-top, 0)
+    var(--vs-Breadcrumb-padding-right, 0) var(--vs-Breadcrumb-padding-bottom, 0)
+    var(--vs-Breadcrumb-padding-left, 0);
+
+  cursor: default;
+}
+
+.vsc-BreadcrumbLink {
+  color: var(--vs-BreadcrumbLink-color);
+  background-color: var(--vs-BreadcrumbLink-background-color);
+
+  text-decoration-color: var(
+    --vs-BreadcrumbLink-decoration-line-color,
+    currentColor
+  );
+  text-decoration-thickness: var(--vs-BreadcrumbLink-decoration-line-thickness);
+  text-underline-offset: var(--vs-BreadcrumbLink-underline-offset, auto);
+
+  &[href] {
+    cursor: pointer;
+  }
+
+  /* &[data-hovered] {
+    text-decoration: underline;
+  } */
+}

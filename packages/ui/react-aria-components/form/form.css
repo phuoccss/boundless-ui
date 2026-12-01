@@ -1,0 +1,229 @@
+.vsc-Form {
+  display: flex;
+  inline-size: 100%;
+
+  flex-direction: column;
+  gap: var(--vs-Form-sibling-gap);
+
+  container: form-layout / inline-size;
+}
+
+.vsc-Fieldset {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.vsc-Legend {
+  font-size: var(--vs-Legend-font-size);
+  font-weight: var(--vs-Legend-font-weight);
+  letter-spacing: var(--vs-Legend-letter-spacing);
+  line-height: var(--vs-Legend-line-height);
+
+  color: var(--vs-Legend-color);
+}
+
+.vsc-FormField {
+  position: relative;
+
+  line-height: var(--vs-FormField-label-line-height);
+
+  display: grid;
+  isolation: isolate;
+  inline-size: 100%;
+
+  grid-template-areas: var(--_grid-areas);
+  grid-template-rows: var(--_grid-rows);
+  grid-template-columns: var(--_grid-columns);
+  align-items: start;
+
+  @container form-layout (width <= 30rem) {
+    --_first-required-icon-display: none;
+
+    /* vertical */
+    --_grid-areas: 'labelling' 'control' 'description' 'error';
+    --_grid-columns: auto;
+    --_label-align: middle;
+    --_label-end-text-align: start;
+    --_label-margin-bottom: var(--vs-FormField-label-gap-from-control-vertical);
+    --_label-margin-right: 0;
+    --_label-margin-top: 0;
+    --_last-required-icon-display: inline;
+  }
+
+  @container form-layout (width > 30rem) {
+    --_first-required-icon-display: inline;
+
+    /* horizontal */
+    --_grid-areas: 'labelling control' 'labelling description' 'labelling error'
+      'labelling .';
+    --_grid-columns: calc(var(--vs-FormField-label-column-ratio) * 100%) 1fr;
+    --_grid-rows: auto auto auto 1fr;
+    --_label-align: top;
+    --_label-end-text-align: end;
+    --_label-margin-bottom: 0;
+    --_label-margin-right: var(
+      --vs-FormField-label-gap-from-control-horizontal
+    );
+    --_label-margin-top: calc((var(--vs-FormField-control-height) - 1lh) / 2);
+    --_last-required-icon-display: none;
+  }
+
+  &[data-layout='vertical'] {
+    --_first-required-icon-display: none;
+
+    /* vertical */
+    --_grid-areas: 'labelling' 'control' 'description' 'error';
+    --_grid-columns: auto;
+    --_label-end-text-align: start;
+    --_label-margin-bottom: var(--vs-FormField-label-gap-from-control-vertical);
+    --_label-margin-right: 0;
+    --_label-margin-top: 0;
+    --_last-required-icon-display: inline;
+  }
+
+  &[data-layout='horizontal'] {
+    --_first-required-icon-display: inline;
+
+    /* horizontal */
+    --_grid-areas: 'labelling control' 'labelling description' 'labelling error'
+      'labelling .';
+    --_grid-columns: calc(var(--vs-FormField-label-column-ratio) * 100%) 1fr;
+    --_grid-rows: auto auto auto 1fr;
+    --_label-end-text-align: end;
+    --_label-margin-bottom: 0;
+    --_label-margin-right: var(
+      --vs-FormField-label-gap-from-control-horizontal
+    );
+    --_label-margin-top: calc((var(--vs-FormField-control-height) - 1lh) / 2);
+    --_last-required-icon-display: none;
+  }
+
+  &[data-label-align='end'] {
+    & .vsc-FieldLabelWithHint,
+    & .vsc-FieldLabel {
+      text-align: var(--_label-end-text-align);
+    }
+
+    & .vsc-FieldLabel .vsc-FieldRequiredIcon:first-of-type {
+      display: var(--_first-required-icon-display);
+    }
+
+    & .vsc-FieldLabel .vsc-FieldRequiredIcon:last-of-type {
+      display: var(--_last-required-icon-display);
+    }
+  }
+
+  & .vsc-FieldLabelWithHint {
+    z-index: -1;
+
+    font-size: var(--vs-FormField-label-font-size);
+    font-weight: var(--vs-FormField-label-font-weight);
+    letter-spacing: var(--vs-FormField-label-letter-spacing);
+    line-height: var(--vs-FormField-label-line-height);
+
+    grid-area: labelling;
+
+    margin-block-end: var(--_label-margin-bottom);
+    margin-inline-end: var(--_label-margin-right);
+
+    & .vsc-HelpButton {
+      vertical-align: text-bottom;
+
+      margin-inline-start: var(--vs-FormField-label-gap-from-help-button);
+    }
+  }
+
+  & .vsc-FieldLabel {
+    color: var(--vs-FormField-label-color);
+
+    @media (any-pointer: coarse) {
+      &:is(label)::after {
+        position: absolute;
+        content: '';
+        inset-block: 0;
+        inset-inline: 0;
+      }
+    }
+
+    & .vsc-FieldRequiredIcon {
+      color: var(--vs-FormField-required-icon-color);
+
+      white-space: nowrap;
+    }
+
+    & .vsc-FieldRequiredIcon:first-of-type {
+      display: none;
+    }
+  }
+
+  & .vsc-FieldControl {
+    grid-area: control;
+  }
+
+  & .vsc-FieldDescription {
+    font-size: var(--vs-FieldDescription-font-size);
+    font-weight: var(--vs-FieldDescription-font-weight);
+    letter-spacing: var(--vs-FieldDescription-letter-spacing);
+    line-height: var(--vs-FieldDescription-line-height);
+
+    color: var(--vs-FieldDescription-color);
+
+    grid-area: description;
+
+    margin-block-start: var(--vs-FormField-description-gap-from-control);
+  }
+
+  & .vsc-FieldError {
+    font-size: var(--vs-FieldError-font-size);
+    font-weight: var(--vs-FieldError-font-weight);
+    letter-spacing: var(--vs-FieldError-letter-spacing);
+    line-height: var(--vs-FieldError-line-height);
+
+    color: var(--vs-FieldError-text-color);
+
+    display: flex;
+
+    grid-area: error;
+    gap: var(--vs-FieldError-validation-icon-gap-from-message);
+
+    & .vsc-FieldValidationIcon {
+      --ovr-Icon-color: var(--vs-FieldError-validation-icon-color);
+      --ovr-Icon-size: var(--vs-FieldError-validation-icon-size);
+
+      /* flex: 0 0 auto; */
+      margin-block: calc((1lh - var(--vs-FieldError-validation-icon-size)) / 2);
+    }
+
+    & .vsc-FieldErrorMessage {
+      flex: 1 1 auto;
+
+      & ul {
+        display: flex;
+
+        flex-direction: column;
+        gap: var(--vs-FieldError-message-to-message-gap);
+
+        padding: 0;
+
+        list-style: none;
+      }
+    }
+  }
+
+  & .vsc-FieldControl + .vsc-FieldError {
+    margin-block-start: var(--vs-FormField-error-gap-from-control);
+  }
+
+  & .vsc-FieldDescription + .vsc-FieldError {
+    grid-area: error;
+
+    margin-block-start: var(--vs-FormField-error-gap-from-description);
+  }
+
+  & .vsc-FieldRequiredLabel {
+    color: var(--vs-FormField-required-label-color);
+
+    white-space: nowrap;
+  }
+}

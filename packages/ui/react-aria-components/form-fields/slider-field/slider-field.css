@@ -1,0 +1,78 @@
+.vsc-SliderField {
+  color: var(--text-color);
+
+  display: grid;
+  max-inline-size: 300px;
+
+  grid-template-areas:
+    'label output'
+    'track track';
+  grid-template-columns: 1fr auto;
+
+  .react-aria-Label {
+    grid-area: label;
+  }
+
+  .react-aria-SliderOutput {
+    grid-area: output;
+  }
+
+  .react-aria-SliderTrack {
+    position: relative;
+
+    grid-area: track;
+
+    /* track line */
+    &::before {
+      position: absolute;
+      content: '';
+
+      background: var(--border-color);
+
+      display: block;
+    }
+  }
+
+  .react-aria-SliderThumb {
+    background: var(--highlight-background);
+    border: 2px solid var(--background-color);
+    border-radius: 50%;
+
+    inline-size: 1.429rem;
+    block-size: 1.429rem;
+
+    forced-color-adjust: none;
+
+    &[data-dragging] {
+      background: var(--highlight-background-pressed);
+    }
+
+    &[data-focus-visible] {
+      outline: 2px solid var(--focus-ring-color);
+    }
+  }
+
+  &[data-orientation='horizontal'] {
+    inline-size: 300px;
+
+    flex-direction: column;
+
+    .react-aria-SliderTrack {
+      inline-size: 100%;
+      block-size: 30px;
+
+      &::before {
+        inset-block-start: 50%;
+
+        inline-size: 100%;
+        block-size: 3px;
+
+        translate: 0 -50%;
+      }
+    }
+
+    .react-aria-SliderThumb {
+      inset-block-start: 50%;
+    }
+  }
+}
