@@ -54,22 +54,22 @@ A group that needs a value of its own as well as children puts it under `$root`:
 
 Keys that start with `$` belong to the format. Everything else is a path segment.
 
-| Key            | Where                          | Meaning                                                                                                          |
-| -------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `$value`       | token                          | The value. Its shape depends on the type.                                                                        |
-| `$type`        | token or group                 | The token type. On a group it applies to every token below it.                                                   |
-| `$category`    | token                          | Overrides the category the first path segment gives.                                                             |
-| `$description` | token, variant axis, parameter | Text carried into generated types and tooling.                                                                   |
-| `$deprecated`  | token, variant axis            | `true` or a message saying what to use instead.                                                                  |
-| `$set`         | token                          | A list of values, each with the conditions and variants it applies under.                                        |
-| `$condition`   | `$set` member                  | The condition options this value applies under, as `{ axis: 'option' }`.                                         |
-| `$variant`     | component token, `$set` member | The variant options this value applies under. On a component, the variant axes.                                  |
-| `$options`     | condition or variant axis      | The axis's options.                                                                                              |
-| `$default`     | variant axis, parameter        | The option or value used when none is given.                                                                     |
-| `$kind`        | variant axis                   | `'theme'` for an appearance option set as a `data-v-*` attribute; any other value for a state matched by `$css`. |
-| `$css`         | condition or variant option    | The selector or at-rule the option stands for.                                                                   |
-| `$params`      | keyframes token                | Parameters an animation can pass in.                                                                             |
-| `$root`        | group                          | The group's own value.                                                                                           |
+| Key            | Where                          | Meaning                                                                                                                        |
+| -------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `$value`       | token                          | The value. Its shape depends on the type.                                                                                      |
+| `$type`        | token or group                 | The token type. On a group it applies to every token below it.                                                                 |
+| `$category`    | token                          | Overrides the category the first path segment gives.                                                                           |
+| `$description` | token, variant axis, parameter | Text carried into generated types and tooling.                                                                                 |
+| `$deprecated`  | token, variant axis            | `true` or a message saying what to use instead.                                                                                |
+| `$set`         | token                          | A list of values, each with the conditions and variants it applies under.                                                      |
+| `$condition`   | `$set` member                  | The condition options this value applies under, as `{ axis: 'option' }`.                                                       |
+| `$variant`     | component token, `$set` member | The variant options this value applies under. On a component, the variant axes.                                                |
+| `$options`     | condition or variant axis      | The axis's options.                                                                                                            |
+| `$default`     | variant axis, parameter        | The option or value used when none is given.                                                                                   |
+| `$kind`        | variant axis                   | `'theme'` for an appearance option set as a `data-v-*` attribute; `'state'` or `'property'` for a condition matched by `$css`. |
+| `$css`         | condition or variant option    | The selector or at-rule the option stands for.                                                                                 |
+| `$params`      | keyframes token                | Parameters an animation can pass in.                                                                                           |
+| `$root`        | group                          | The group's own value.                                                                                                         |
 
 ## Types
 
@@ -234,13 +234,13 @@ An axis with `$kind: 'theme'` is an appearance option, such as tone or size. The
 }
 ```
 
-An axis with any other `$kind` (the theme catalog uses `'property'`) is a state the component already reports through the browser or its component library. Each option's `$css` is appended to the component class:
+An axis with `$kind: 'state'` or `'property'` is a condition the component already reports through the browser or its component library: a state is one the end user's interaction changes, such as hover, and a property is one the code using the component sets, such as orientation. Both work the same way: each option's `$css` is appended to the component class. Any other `$kind` gets a warning.
 
 ```json5
 {
   $variant: {
     hover: {
-      $kind: 'property',
+      $kind: 'state',
       $options: {
         true: { $value: 'true', $css: ':hover' },
       },
