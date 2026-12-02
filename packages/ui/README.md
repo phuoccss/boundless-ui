@@ -1,4 +1,4 @@
-# @visualsonata/boundless-ui
+# boundless-ui
 
 Themeless components: components with structure and behavior but no look of their own. A Visual Sonata theme supplies every color, size, font and motion value.
 
@@ -13,7 +13,7 @@ pnpm add -D @visualsonata/cli
 pnpm exec vsui init
 ```
 
-The only import is `@visualsonata/boundless-ui/icon`, which lists the icon names the components use.
+The only import is `boundless-ui/icon`, which lists the icon names the components use.
 
 ## What's inside
 
