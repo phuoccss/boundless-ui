@@ -49,9 +49,5 @@ temp
 !.dev.vars.schema
 worker-configuration.d.ts
 
-# Supabase
-**/supabase/.branches
-**/supabase/.temp
-
 # VS
 .vsui
