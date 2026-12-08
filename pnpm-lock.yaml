@@ -189,7 +189,7 @@ catalogs:
   default:
     '@phuoccss/tooling':
       specifier: 0.x
-      version: 0.0.2
+      version: 0.0.3
     '@react-types/shared':
       specifier: 3.37.0
       version: 3.37.0
@@ -245,7 +245,7 @@ importers:
     devDependencies:
       '@phuoccss/tooling':
         specifier: 'catalog:'
-        version: 0.0.2(@types/node@26.6.6)(jiti@2.7.0)(oxlint@1.93.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@26.6.6)(jiti@2.7.0)(typescript@6.0.3)))(supports-color@7.2.0)(turbo@2.11.13)(typescript@6.0.3)
+        version: 0.0.3(@types/node@26.6.6)(jiti@2.7.0)(oxlint@1.93.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@26.6.6)(jiti@2.7.0)(typescript@6.0.3)))(supports-color@7.2.0)(turbo@2.11.13)(typescript@6.0.3)
       eslint:
         specifier: 'catalog:'
         version: 10.14.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -272,7 +272,7 @@ importers:
     devDependencies:
       '@phuoccss/tooling':
         specifier: 'catalog:'
-        version: 0.0.2(@types/node@26.6.6)(jiti@2.7.0)(oxlint@1.93.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@26.6.6)(jiti@2.7.0)(typescript@6.0.3)))(supports-color@7.2.0)(turbo@2.11.13)(typescript@6.0.3)
+        version: 0.0.3(@types/node@26.6.6)(jiti@2.7.0)(oxlint@1.93.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@26.6.6)(jiti@2.7.0)(typescript@6.0.3)))(supports-color@7.2.0)(turbo@2.11.13)(typescript@6.0.3)
       '@react-types/shared':
         specifier: 'catalog:'
         version: 3.37.0(react@19.3.1)
@@ -980,8 +980,8 @@ packages:
     resolution: {integrity: sha512-Fh+SOBxMu7/pbSk84WG4BN6npcxxlF4jWNQJ+S4IUNyvSVeQwOVTFQMD/Dx2EqBQ1lVeCADcJ+0rzT1BKQ9cUA==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@phuoccss/tooling@0.0.2':
-    resolution: {integrity: sha512-CLvmzeNiRfvN+XK10Ka6hU8jJrAleDd9UClENa3ONn/uBjLb6EIlGbjkzD4xNfU2YalE2Mnl9QEKMIK/zgkv/g==}
+  '@phuoccss/tooling@0.0.3':
+    resolution: {integrity: sha512-uQLuiEaCWxVPwO4jmOzM2hRX6lJzkDzeggFCkRFFpVlWxxKkEb//B/t/t5T1E1jWouCrCq/FLB7952PF1Ew8TA==}
 
   '@pkgr/core@0.3.6':
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
@@ -3849,7 +3849,7 @@ snapshots:
 
   '@oxlint/plugins@1.91.0': {}
 
-  '@phuoccss/tooling@0.0.2(@types/node@26.6.6)(jiti@2.7.0)(oxlint@1.93.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@26.6.6)(jiti@2.7.0)(typescript@6.0.3)))(supports-color@7.2.0)(turbo@2.11.13)(typescript@6.0.3)':
+  '@phuoccss/tooling@0.0.3(@types/node@26.6.6)(jiti@2.7.0)(oxlint@1.93.0(oxlint-tsgolint@7.0.2005)(vite-plus@1.5.1(@types/node@26.6.6)(jiti@2.7.0)(typescript@6.0.3)))(supports-color@7.2.0)(turbo@2.11.13)(typescript@6.0.3)':
     dependencies:
       '@eslint/css': 2.0.1
       '@eslint/js': 10.0.1(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))
